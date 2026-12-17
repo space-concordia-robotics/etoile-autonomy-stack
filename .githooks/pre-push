@@ -1,0 +1,27 @@
+#!/bin/sh
+# Reject a branch whose name is not <type>/<kebab-case>. main is allowed.
+set -eu
+
+pattern='^(feat|fix|refactor|perf|docs|test|ci|build|chore|revert)/[a-z0-9]+(-[a-z0-9]+)*$'
+zero=0000000000000000000000000000000000000000
+
+while read -r local_ref local_sha remote_ref remote_sha; do
+  if [ "$local_sha" = "$zero" ]; then
+    continue
+  fi
+  case "$remote_ref" in
+    refs/heads/*) branch=${remote_ref#refs/heads/} ;;
+    *) continue ;;
+  esac
+  if [ "$branch" = "main" ]; then
+    continue
+  fi
+  if ! printf '%s\n' "$branch" | grep -Eq "$pattern"; then
+    echo "Branch '$branch' must be <type>/<kebab-case>." >&2
+    echo "Types: feat fix refactor perf docs test ci build chore revert" >&2
+    echo "Example: feat/waypoint-navigation" >&2
+    exit 1
+  fi
+done
+
+exit 0

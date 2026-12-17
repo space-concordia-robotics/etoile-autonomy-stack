@@ -1,0 +1,22 @@
+#!/bin/sh
+# Check the subject line of a new commit. Merge commits are left alone.
+set -eu
+
+subject=$(head -n 1 "$1")
+
+case "$subject" in
+  Merge|Merge\ *) exit 0 ;;
+esac
+
+pattern='^(feat|fix|refactor|perf|docs|test|ci|build|chore|revert)(\([^)]+\))?: [^.](.*[^.])?$'
+
+if ! printf '%s\n' "$subject" | grep -Eq "$pattern"; then
+  echo "Commit rejected. The subject does not match <type>(<scope>): <description>." >&2
+  echo "Your subject: $subject" >&2
+  echo "Types: feat fix refactor perf docs test ci build chore revert" >&2
+  echo "The scope is optional. The description does not end with a period." >&2
+  echo "Example: docs: add repository setup" >&2
+  exit 1
+fi
+
+exit 0
