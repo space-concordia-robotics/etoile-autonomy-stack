@@ -1,0 +1,24 @@
+name: Commitlint
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  commitlint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate the latest pull request commit
+        if: github.event_name == 'pull_request'
+        run: git log -1 --format=%B ${{ github.event.pull_request.head.sha }} | npx --yes -p @commitlint/cli@19.8.1 commitlint --verbose
+      - name: Validate the latest pushed commit
+        if: github.event_name == 'push' && !startsWith(github.event.head_commit.message, 'Merge')
+        run: git log -1 --format=%B | npx --yes -p @commitlint/cli@19.8.1 commitlint --verbose
