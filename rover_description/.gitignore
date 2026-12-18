@@ -1,0 +1,9 @@
+# Large binary CAD meshes (regenerate / store outside git)
+mesh/**/*.STL
+mesh/**/*.stl
+mesh/**/*.DAE
+mesh/**/*.dae
+mesh/**/*.OBJ
+mesh/**/*.obj
+*.STL
+*.stl

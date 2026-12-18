@@ -1,0 +1,151 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="rover_description">
+  <link name="front_right_steering_link">
+    <inertial>
+      <origin xyz="${link_front_right_steering_link_inertial_origin_0_xyz}" rpy="${link_front_right_steering_link_inertial_origin_0_rpy}" />
+      <mass value="${link_front_right_steering_link_inertial_mass_0_value}" />
+      <inertia ixx="${link_front_right_steering_link_inertial_inertia_0_ixx}" ixy="${link_front_right_steering_link_inertial_inertia_0_ixy}" ixz="${link_front_right_steering_link_inertial_inertia_0_ixz}" iyy="${link_front_right_steering_link_inertial_inertia_0_iyy}" iyz="${link_front_right_steering_link_inertial_inertia_0_iyz}" izz="${link_front_right_steering_link_inertial_inertia_0_izz}" />
+    </inertial>
+    <xacro:if value="${mesh_visuals}">
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="file://${mesh_root}/${mesh_level}/meshes/fr_swerve_yaw_link.STL" />
+        </geometry>
+        <material name="link_front_right_steering_link_material" />
+      </visual>
+    </xacro:if>
+    <xacro:if value="${mesh_collisions}">
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="file://${mesh_root}/${mesh_level}/meshes/fr_swerve_yaw_link.STL" />
+        </geometry>
+      </collision>
+    </xacro:if>
+    <xacro:if value="${use_cylinders}">
+      <xacro:linkage_geometry end="${joint_front_right_wheel_joint_origin_0_xyz}" radius="${link_front_right_steering_link_radius * link_radius_scale}" material="link_front_right_steering_link_material" />
+      <xacro:unless value="${(True)}">
+        <xacro:cylinder_geometry radius="${link_front_right_steering_link_radius * link_radius_scale}" length="0.002" xyz="0 0 0" rpy="0 0 0" material="link_front_right_steering_link_material" />
+      </xacro:unless>
+    </xacro:if>
+  </link>
+  <link name="back_right_steering_link">
+    <inertial>
+      <origin xyz="${link_back_right_steering_link_inertial_origin_0_xyz}" rpy="${link_back_right_steering_link_inertial_origin_0_rpy}" />
+      <mass value="${link_back_right_steering_link_inertial_mass_0_value}" />
+      <inertia ixx="${link_back_right_steering_link_inertial_inertia_0_ixx}" ixy="${link_back_right_steering_link_inertial_inertia_0_ixy}" ixz="${link_back_right_steering_link_inertial_inertia_0_ixz}" iyy="${link_back_right_steering_link_inertial_inertia_0_iyy}" iyz="${link_back_right_steering_link_inertial_inertia_0_iyz}" izz="${link_back_right_steering_link_inertial_inertia_0_izz}" />
+    </inertial>
+    <xacro:if value="${mesh_visuals}">
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="file://${mesh_root}/${mesh_level}/meshes/br_swerve_yaw_link.STL" />
+        </geometry>
+        <material name="link_back_right_steering_link_material" />
+      </visual>
+    </xacro:if>
+    <xacro:if value="${mesh_collisions}">
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="file://${mesh_root}/${mesh_level}/meshes/br_swerve_yaw_link.STL" />
+        </geometry>
+      </collision>
+    </xacro:if>
+    <xacro:if value="${use_cylinders}">
+      <xacro:linkage_geometry end="${joint_back_right_wheel_joint_origin_0_xyz}" radius="${link_back_right_steering_link_radius * link_radius_scale}" material="link_back_right_steering_link_material" />
+      <xacro:unless value="${(True)}">
+        <xacro:cylinder_geometry radius="${link_back_right_steering_link_radius * link_radius_scale}" length="0.002" xyz="0 0 0" rpy="0 0 0" material="link_back_right_steering_link_material" />
+      </xacro:unless>
+    </xacro:if>
+  </link>
+  <link name="front_left_steering_link">
+    <inertial>
+      <origin xyz="${link_front_left_steering_link_inertial_origin_0_xyz}" rpy="${link_front_left_steering_link_inertial_origin_0_rpy}" />
+      <mass value="${link_front_left_steering_link_inertial_mass_0_value}" />
+      <inertia ixx="${link_front_left_steering_link_inertial_inertia_0_ixx}" ixy="${link_front_left_steering_link_inertial_inertia_0_ixy}" ixz="${link_front_left_steering_link_inertial_inertia_0_ixz}" iyy="${link_front_left_steering_link_inertial_inertia_0_iyy}" iyz="${link_front_left_steering_link_inertial_inertia_0_iyz}" izz="${link_front_left_steering_link_inertial_inertia_0_izz}" />
+    </inertial>
+    <xacro:if value="${mesh_visuals}">
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="file://${mesh_root}/${mesh_level}/meshes/fl_swerve_yaw_link.STL" />
+        </geometry>
+        <material name="link_front_left_steering_link_material" />
+      </visual>
+    </xacro:if>
+    <xacro:if value="${mesh_collisions}">
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="file://${mesh_root}/${mesh_level}/meshes/fl_swerve_yaw_link.STL" />
+        </geometry>
+      </collision>
+    </xacro:if>
+    <xacro:if value="${use_cylinders}">
+      <xacro:linkage_geometry end="${joint_front_left_wheel_joint_origin_0_xyz}" radius="${link_front_left_steering_link_radius * link_radius_scale}" material="link_front_left_steering_link_material" />
+      <xacro:unless value="${(True)}">
+        <xacro:cylinder_geometry radius="${link_front_left_steering_link_radius * link_radius_scale}" length="0.002" xyz="0 0 0" rpy="0 0 0" material="link_front_left_steering_link_material" />
+      </xacro:unless>
+    </xacro:if>
+  </link>
+  <link name="back_left_steering_link">
+    <inertial>
+      <origin xyz="${link_back_left_steering_link_inertial_origin_0_xyz}" rpy="${link_back_left_steering_link_inertial_origin_0_rpy}" />
+      <mass value="${link_back_left_steering_link_inertial_mass_0_value}" />
+      <inertia ixx="${link_back_left_steering_link_inertial_inertia_0_ixx}" ixy="${link_back_left_steering_link_inertial_inertia_0_ixy}" ixz="${link_back_left_steering_link_inertial_inertia_0_ixz}" iyy="${link_back_left_steering_link_inertial_inertia_0_iyy}" iyz="${link_back_left_steering_link_inertial_inertia_0_iyz}" izz="${link_back_left_steering_link_inertial_inertia_0_izz}" />
+    </inertial>
+    <xacro:if value="${mesh_visuals}">
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="file://${mesh_root}/${mesh_level}/meshes/bl_swerve_yaw_link.STL" />
+        </geometry>
+        <material name="link_back_left_steering_link_material" />
+      </visual>
+    </xacro:if>
+    <xacro:if value="${mesh_collisions}">
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="file://${mesh_root}/${mesh_level}/meshes/bl_swerve_yaw_link.STL" />
+        </geometry>
+      </collision>
+    </xacro:if>
+    <xacro:if value="${use_cylinders}">
+      <xacro:linkage_geometry end="${joint_back_left_wheel_joint_origin_0_xyz}" radius="${link_back_left_steering_link_radius * link_radius_scale}" material="link_back_left_steering_link_material" />
+      <xacro:unless value="${(True)}">
+        <xacro:cylinder_geometry radius="${link_back_left_steering_link_radius * link_radius_scale}" length="0.002" xyz="0 0 0" rpy="0 0 0" material="link_back_left_steering_link_material" />
+      </xacro:unless>
+    </xacro:if>
+  </link>
+  <joint name="front_right_steering_joint" type="revolute">
+    <origin xyz="${joint_front_right_steering_joint_origin_0_xyz}" rpy="${joint_front_right_steering_joint_origin_0_rpy}" />
+    <parent link="base_link" />
+    <child link="front_right_steering_link" />
+    <axis xyz="${joint_front_right_steering_joint_axis_0_xyz}" />
+    <limit lower="${joint_front_right_steering_joint_limit_0_lower}" upper="${joint_front_right_steering_joint_limit_0_upper}" effort="${joint_front_right_steering_joint_limit_0_effort}" velocity="${joint_front_right_steering_joint_limit_0_velocity}" />
+  </joint>
+  <joint name="back_right_steering_joint" type="revolute">
+    <origin xyz="${joint_back_right_steering_joint_origin_0_xyz}" rpy="${joint_back_right_steering_joint_origin_0_rpy}" />
+    <parent link="base_link" />
+    <child link="back_right_steering_link" />
+    <axis xyz="${joint_back_right_steering_joint_axis_0_xyz}" />
+    <limit lower="${joint_back_right_steering_joint_limit_0_lower}" upper="${joint_back_right_steering_joint_limit_0_upper}" effort="${joint_back_right_steering_joint_limit_0_effort}" velocity="${joint_back_right_steering_joint_limit_0_velocity}" />
+  </joint>
+  <joint name="front_left_steering_joint" type="revolute">
+    <origin xyz="${joint_front_left_steering_joint_origin_0_xyz}" rpy="${joint_front_left_steering_joint_origin_0_rpy}" />
+    <parent link="base_link" />
+    <child link="front_left_steering_link" />
+    <axis xyz="${joint_front_left_steering_joint_axis_0_xyz}" />
+    <limit lower="${joint_front_left_steering_joint_limit_0_lower}" upper="${joint_front_left_steering_joint_limit_0_upper}" effort="${joint_front_left_steering_joint_limit_0_effort}" velocity="${joint_front_left_steering_joint_limit_0_velocity}" />
+  </joint>
+  <joint name="back_left_steering_joint" type="revolute">
+    <origin xyz="${joint_back_left_steering_joint_origin_0_xyz}" rpy="${joint_back_left_steering_joint_origin_0_rpy}" />
+    <parent link="base_link" />
+    <child link="back_left_steering_link" />
+    <axis xyz="${joint_back_left_steering_joint_axis_0_xyz}" />
+    <limit lower="${joint_back_left_steering_joint_limit_0_lower}" upper="${joint_back_left_steering_joint_limit_0_upper}" effort="${joint_back_left_steering_joint_limit_0_effort}" velocity="${joint_back_left_steering_joint_limit_0_velocity}" />
+  </joint>
+</robot>

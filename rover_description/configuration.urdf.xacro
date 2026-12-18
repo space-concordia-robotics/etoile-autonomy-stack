@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <!-- ROVER CONFIGURATION HEADER. Defaults come from metadata.yaml; launch arguments override them. -->
+  <xacro:property name="metadata" value="${xacro.load_yaml('metadata.yaml')}" lazy_eval="false" />
+  <xacro:arg name="configuration" default="${metadata['defaults']['configuration']}" />
+  <xacro:arg name="mast" default="${metadata['defaults']['mast']}" />
+  <xacro:arg name="mode" default="${metadata['environment']['mode']}" />
+  <xacro:arg name="geometry" default="${metadata['environment']['geometry']}" />
+  <xacro:property name="selected_configuration" value="$(arg configuration)" />
+  <xacro:property name="selected_mode" value="$(arg mode)" />
+  <xacro:property name="selected_geometry" value="$(arg geometry)" />
+  <xacro:if value="${selected_configuration not in metadata['configurations']}">
+    <xacro:property name="_invalid_argument" value="${xacro.fatal('Unknown rover configuration')}" lazy_eval="false" />
+  </xacro:if>
+  <xacro:if value="${selected_mode not in ['preview', 'production', 'simulation']}">
+    <xacro:property name="_invalid_argument" value="${xacro.fatal('mode must be preview, production or simulation')}" lazy_eval="false" />
+  </xacro:if>
+  <xacro:if value="${selected_geometry not in ['cylinders', 'hybrid', 'cad', 'high', 'low']}">
+    <xacro:property name="_invalid_argument" value="${xacro.fatal('geometry must be cylinders, hybrid, cad, high or low')}" lazy_eval="false" />
+  </xacro:if>
+  <xacro:if value="${'$(arg mast)'.lower() not in ['auto', 'true', 'false', '1', '0']}">
+    <xacro:property name="_invalid_argument" value="${xacro.fatal('mast must be auto, true or false')}" lazy_eval="false" />
+  </xacro:if>
+  <xacro:property name="enabled" value="${dict(metadata['configurations'][selected_configuration], mast=metadata['configurations'][selected_configuration]['mast'] if '$(arg mast)'.lower() == 'auto' else '$(arg mast)'.lower() in ['true', '1'])}" />
+  <!-- hybrid: HIGH mesh visuals with cylinder collisions, so contacts stay cheap and smooth. -->
+  <xacro:property name="mesh_visuals" value="${selected_geometry != 'cylinders'}" />
+  <xacro:property name="mesh_collisions" value="${selected_geometry in ['cad', 'high', 'low']}" />
+  <xacro:property name="use_cylinders" value="${not (mesh_visuals and mesh_collisions)}" />
+  <xacro:property name="mesh_level" value="${'LOW' if selected_geometry == 'low' else 'HIGH'}" />
+  <xacro:if value="${selected_geometry == 'low' and not metadata['mesh']['low_available']}">
+    <xacro:property name="_missing_low" lazy_eval="false" value="${xacro.fatal('LOW meshes are unavailable. Use geometry:=high or cylinders; decimation is not implemented yet.')}" />
+  </xacro:if>
+</robot>

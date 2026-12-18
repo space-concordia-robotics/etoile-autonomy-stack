@@ -1,0 +1,352 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!-- TABLE OF CONTENTS (generated line numbers; editing may shift them)
+  Line 44: CONFIGURATION: select mission, mast, mode and geometry in configuration.urdf.xacro / metadata.yaml.
+  Line 47: EDITABLE PHYSICAL PARAMETERS: metres, radians, kilograms. Reload after editing. Utilities contain shared macros.
+  Line 48: New root origin in the oriented CAD frame. Z is preserved by default, not snapped to ground.
+  Line 53: Wheel dimensions: radius is shared by cylinder geometry and the hardware radius parameter. HIGH meshes retain their dimensions.
+  Line 58: SIL physical offset relative to its selected fallback parent.
+  Line 61: Footprint measured at CAD zero joint positions; these extents are informational, not chassis scaling controls.
+  Line 64: Colors (RGBA).
+  Line 80: Link: base_link
+  Line 91: Link: shoulder_yaw_link
+  Line 102: Link: shoulder_pitch_link
+  Line 113: Link: elbow_pitch_link
+  Line 124: Link: elbow_roll_link
+  Line 135: Link: wrist_pitch_link
+  Line 146: Link: wrist_roll_link
+  Line 160: Link: front_right_steering_link
+  Line 171: Link: front_right_wheel_link
+  Line 183: Link: back_right_steering_link
+  Line 194: Link: back_right_wheel_link
+  Line 206: Link: front_left_steering_link
+  Line 217: Link: front_left_wheel_link
+  Line 229: Link: back_left_steering_link
+  Line 240: Link: back_left_wheel_link
+  Line 252: Joint: shoulder_yaw_joint
+  Line 256: Joint: shoulder_pitch_joint
+  Line 264: Joint: elbow_pitch_joint
+  Line 272: Joint: elbow_roll_joint
+  Line 276: Joint: wrist_pitch_joint
+  Line 284: Joint: wrist_roll_joint
+  Line 288: Joint: front_right_steering_joint
+  Line 296: Joint: front_right_wheel_joint
+  Line 300: Joint: back_right_steering_joint
+  Line 308: Joint: back_right_wheel_joint
+  Line 312: Joint: front_left_steering_joint
+  Line 320: Joint: front_left_wheel_joint
+  Line 324: Joint: back_left_steering_joint
+  Line 332: Joint: back_left_wheel_joint
+  Line 336: BODY ASSEMBLY
+  Line 349: CONTROL ASSEMBLY: preview omits hardware; production uses CAN; simulation uses Gazebo ros2_control.
+  Configuration and hardware: configuration.urdf.xacro + metadata.yaml
+-->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="rover_description">
+  <!-- CONFIGURATION: select mission, mast, mode and geometry in configuration.urdf.xacro / metadata.yaml. -->
+  <xacro:include filename="configuration.urdf.xacro" />
+  <xacro:property name="mesh_root" value="${xacro.abs_filename('mesh')}" lazy_eval="false" />
+  <!-- EDITABLE PHYSICAL PARAMETERS: metres, radians, kilograms. Reload after editing. Utilities contain shared macros. -->
+  <!-- New root origin in the oriented CAD frame. Z is preserved by default, not snapped to ground. -->
+  <xacro:property name="origin_x" value="-0.0213" />
+  <xacro:property name="origin_y" value="1.89287887004e-06" />
+  <xacro:property name="origin_z" value="0" />
+  <xacro:property name="cad_rpy" value="0 0 0" />
+  <!-- Wheel dimensions: radius is shared by cylinder geometry and the hardware radius parameter. HIGH meshes retain their dimensions. -->
+  <xacro:property name="wheel_radius" value="0.155161888768" />
+  <xacro:property name="wheel_width" value="0.140120005934" />
+  <xacro:property name="link_radius_scale" value="1" />
+  <xacro:property name="link_length_scale" value="1" />
+  <!-- SIL physical offset relative to its selected fallback parent. -->
+  <xacro:property name="sil_origin_xyz" value="0 0 0" />
+  <xacro:property name="sil_origin_rpy" value="0 0 0" />
+  <!-- Footprint measured at CAD zero joint positions; these extents are informational, not chassis scaling controls. -->
+  <xacro:property name="footprint_length" value="1.19948406022" />
+  <xacro:property name="footprint_width" value="1.14769621799" />
+  <!-- Colors (RGBA). -->
+  <xacro:property name="link_base_link_color" value="0.95 0.85 0.65 1" />
+  <xacro:property name="link_shoulder_yaw_link_color" value="0.20 0.45 0.95 1" />
+  <xacro:property name="link_shoulder_pitch_link_color" value="0.20 0.75 0.35 1" />
+  <xacro:property name="link_elbow_pitch_link_color" value="0.95 0.65 0.10 1" />
+  <xacro:property name="link_elbow_roll_link_color" value="0.70 0.25 0.85 1" />
+  <xacro:property name="link_wrist_pitch_link_color" value="0.10 0.75 0.75 1" />
+  <xacro:property name="link_wrist_roll_link_color" value="0.95 0.35 0.65 1" />
+  <xacro:property name="link_front_right_steering_link_color" value="0.15 0.55 0.95 1" />
+  <xacro:property name="link_front_right_wheel_link_color" value="0.85 0.05 0.05 1" />
+  <xacro:property name="link_back_right_steering_link_color" value="0.95 0.35 0.15 1" />
+  <xacro:property name="link_back_right_wheel_link_color" value="0.85 0.05 0.05 1" />
+  <xacro:property name="link_front_left_steering_link_color" value="0.55 0.80 0.15 1" />
+  <xacro:property name="link_front_left_wheel_link_color" value="0.85 0.05 0.05 1" />
+  <xacro:property name="link_back_left_steering_link_color" value="0.35 0.30 0.90 1" />
+  <xacro:property name="link_back_left_wheel_link_color" value="0.85 0.05 0.05 1" />
+  <!-- Link: base_link -->
+  <xacro:property name="link_base_link_radius" value="0.025" />
+  <xacro:property name="link_base_link_inertial_mass_0_value" value="36.4066511101417" />
+  <xacro:property name="link_base_link_inertial_origin_0_xyz" value="-0.159441508318599 -0.00201297047389094 0.109571758615536" />
+  <xacro:property name="link_base_link_inertial_origin_0_rpy" value="0 0 0" />
+  <xacro:property name="link_base_link_inertial_inertia_0_ixx" value="1.5499283374339" />
+  <xacro:property name="link_base_link_inertial_inertia_0_ixy" value="-0.00132549959175393" />
+  <xacro:property name="link_base_link_inertial_inertia_0_ixz" value="0.0644564045339533" />
+  <xacro:property name="link_base_link_inertial_inertia_0_iyy" value="1.39540056224361" />
+  <xacro:property name="link_base_link_inertial_inertia_0_iyz" value="6.22362010171048E-06" />
+  <xacro:property name="link_base_link_inertial_inertia_0_izz" value="2.75295987581913" />
+  <!-- Link: shoulder_yaw_link -->
+  <xacro:property name="link_shoulder_yaw_link_radius" value="0.025" />
+  <xacro:property name="link_shoulder_yaw_link_inertial_mass_0_value" value="1.28741900135628" />
+  <xacro:property name="link_shoulder_yaw_link_inertial_origin_0_xyz" value="0.0158551675973452 6.95941140680213E-07 0.0434857349337384" />
+  <xacro:property name="link_shoulder_yaw_link_inertial_origin_0_rpy" value="0 0 0" />
+  <xacro:property name="link_shoulder_yaw_link_inertial_inertia_0_ixx" value="0.00292349927117085" />
+  <xacro:property name="link_shoulder_yaw_link_inertial_inertia_0_ixy" value="1.26979561584058E-09" />
+  <xacro:property name="link_shoulder_yaw_link_inertial_inertia_0_ixz" value="-4.49015826092812E-05" />
+  <xacro:property name="link_shoulder_yaw_link_inertial_inertia_0_iyy" value="0.00200345578289186" />
+  <xacro:property name="link_shoulder_yaw_link_inertial_inertia_0_iyz" value="-4.12395757002729E-05" />
+  <xacro:property name="link_shoulder_yaw_link_inertial_inertia_0_izz" value="0.00245365261314516" />
+  <!-- Link: shoulder_pitch_link -->
+  <xacro:property name="link_shoulder_pitch_link_radius" value="0.025" />
+  <xacro:property name="link_shoulder_pitch_link_inertial_mass_0_value" value="1.26648994974177" />
+  <xacro:property name="link_shoulder_pitch_link_inertial_origin_0_xyz" value="-0.235784030734697 0.160725027988444 0.00442874565751497" />
+  <xacro:property name="link_shoulder_pitch_link_inertial_origin_0_rpy" value="0 0 0" />
+  <xacro:property name="link_shoulder_pitch_link_inertial_inertia_0_ixx" value="0.000697924927192797" />
+  <xacro:property name="link_shoulder_pitch_link_inertial_inertia_0_ixy" value="-6.55293455479423E-09" />
+  <xacro:property name="link_shoulder_pitch_link_inertial_inertia_0_ixz" value="1.59937183603079E-05" />
+  <xacro:property name="link_shoulder_pitch_link_inertial_inertia_0_iyy" value="0.00183457112677586" />
+  <xacro:property name="link_shoulder_pitch_link_inertial_inertia_0_iyz" value="-3.96469317634386E-07" />
+  <xacro:property name="link_shoulder_pitch_link_inertial_inertia_0_izz" value="0.00161083464347003" />
+  <!-- Link: elbow_pitch_link -->
+  <xacro:property name="link_elbow_pitch_link_radius" value="0.025" />
+  <xacro:property name="link_elbow_pitch_link_inertial_mass_0_value" value="1.25099522762874" />
+  <xacro:property name="link_elbow_pitch_link_inertial_origin_0_xyz" value="-0.0297946731431505 0.124653021086681 -0.0420890356639063" />
+  <xacro:property name="link_elbow_pitch_link_inertial_origin_0_rpy" value="0 0 0" />
+  <xacro:property name="link_elbow_pitch_link_inertial_inertia_0_ixx" value="0.00183995874881748" />
+  <xacro:property name="link_elbow_pitch_link_inertial_inertia_0_ixy" value="-1.41543826655457E-06" />
+  <xacro:property name="link_elbow_pitch_link_inertial_inertia_0_ixz" value="2.64316237326258E-06" />
+  <xacro:property name="link_elbow_pitch_link_inertial_inertia_0_iyy" value="0.00261608706667929" />
+  <xacro:property name="link_elbow_pitch_link_inertial_inertia_0_iyz" value="-5.00214358567953E-06" />
+  <xacro:property name="link_elbow_pitch_link_inertial_inertia_0_izz" value="0.00198096232555921" />
+  <!-- Link: elbow_roll_link -->
+  <xacro:property name="link_elbow_roll_link_radius" value="0.025" />
+  <xacro:property name="link_elbow_roll_link_inertial_mass_0_value" value="0.902549918350809" />
+  <xacro:property name="link_elbow_roll_link_inertial_origin_0_xyz" value="0.439831344616685 0.000390168758616118 -0.0325375284483432" />
+  <xacro:property name="link_elbow_roll_link_inertial_origin_0_rpy" value="0 0 0" />
+  <xacro:property name="link_elbow_roll_link_inertial_inertia_0_ixx" value="0.000517749746345938" />
+  <xacro:property name="link_elbow_roll_link_inertial_inertia_0_ixy" value="7.8229583537438E-08" />
+  <xacro:property name="link_elbow_roll_link_inertial_inertia_0_ixz" value="-6.17860381651957E-08" />
+  <xacro:property name="link_elbow_roll_link_inertial_inertia_0_iyy" value="0.00152828965226638" />
+  <xacro:property name="link_elbow_roll_link_inertial_inertia_0_iyz" value="1.03546709215782E-06" />
+  <xacro:property name="link_elbow_roll_link_inertial_inertia_0_izz" value="0.00144187509239469" />
+  <!-- Link: wrist_pitch_link -->
+  <xacro:property name="link_wrist_pitch_link_radius" value="0.025" />
+  <xacro:property name="link_wrist_pitch_link_inertial_mass_0_value" value="0.563910634986513" />
+  <xacro:property name="link_wrist_pitch_link_inertial_origin_0_xyz" value="0.00337802196193002 -0.17277332026333 0.0398409446348469" />
+  <xacro:property name="link_wrist_pitch_link_inertial_origin_0_rpy" value="0 0 0" />
+  <xacro:property name="link_wrist_pitch_link_inertial_inertia_0_ixx" value="0.000497100399809216" />
+  <xacro:property name="link_wrist_pitch_link_inertial_inertia_0_ixy" value="1.97405722908446E-08" />
+  <xacro:property name="link_wrist_pitch_link_inertial_inertia_0_ixz" value="4.08261204099842E-06" />
+  <xacro:property name="link_wrist_pitch_link_inertial_inertia_0_iyy" value="0.000704036979748593" />
+  <xacro:property name="link_wrist_pitch_link_inertial_inertia_0_iyz" value="-4.63893045090232E-07" />
+  <xacro:property name="link_wrist_pitch_link_inertial_inertia_0_izz" value="0.000364951401033147" />
+  <!-- Link: wrist_roll_link -->
+  <xacro:property name="link_wrist_roll_link_cylinder_xyz" value="0.0928036030382 0 -0.00988820008934" />
+  <xacro:property name="link_wrist_roll_link_cylinder_rpy" value="0 1.57079632679 0" />
+  <xacro:property name="link_wrist_roll_link_radius" value="0.025" />
+  <xacro:property name="link_wrist_roll_link_length" value="0.301607210189" />
+  <xacro:property name="link_wrist_roll_link_inertial_mass_0_value" value="0.322364394266088" />
+  <xacro:property name="link_wrist_roll_link_inertial_origin_0_xyz" value="0.099122460242409 -0.00022817475073067 -0.00311535948377381" />
+  <xacro:property name="link_wrist_roll_link_inertial_origin_0_rpy" value="0 0 0" />
+  <xacro:property name="link_wrist_roll_link_inertial_inertia_0_ixx" value="9.31307836334151E-05" />
+  <xacro:property name="link_wrist_roll_link_inertial_inertia_0_ixy" value="4.20216602442221E-07" />
+  <xacro:property name="link_wrist_roll_link_inertial_inertia_0_ixz" value="-1.64779179961156E-05" />
+  <xacro:property name="link_wrist_roll_link_inertial_inertia_0_iyy" value="0.000262714436743239" />
+  <xacro:property name="link_wrist_roll_link_inertial_inertia_0_iyz" value="-1.80298566942832E-07" />
+  <xacro:property name="link_wrist_roll_link_inertial_inertia_0_izz" value="0.000285812515796148" />
+  <!-- Link: front_right_steering_link -->
+  <xacro:property name="link_front_right_steering_link_radius" value="0.025" />
+  <xacro:property name="link_front_right_steering_link_inertial_mass_0_value" value="0.554469856268406" />
+  <xacro:property name="link_front_right_steering_link_inertial_origin_0_xyz" value="4.34003277971495E-06 0.0424244704988336 -0.0524917309491004" />
+  <xacro:property name="link_front_right_steering_link_inertial_origin_0_rpy" value="0 0 0" />
+  <xacro:property name="link_front_right_steering_link_inertial_inertia_0_ixx" value="0.000560561824500187" />
+  <xacro:property name="link_front_right_steering_link_inertial_inertia_0_ixy" value="4.05462009493962E-08" />
+  <xacro:property name="link_front_right_steering_link_inertial_inertia_0_ixz" value="4.3011706837314E-08" />
+  <xacro:property name="link_front_right_steering_link_inertial_inertia_0_iyy" value="0.000539238754731832" />
+  <xacro:property name="link_front_right_steering_link_inertial_inertia_0_iyz" value="3.10309355888949E-06" />
+  <xacro:property name="link_front_right_steering_link_inertial_inertia_0_izz" value="0.000491898849757682" />
+  <!-- Link: front_right_wheel_link -->
+  <xacro:property name="link_front_right_wheel_link_cylinder_xyz" value="-0.0003307685256 0.0685600010911 0.000122793018818" />
+  <xacro:property name="link_front_right_wheel_link_cylinder_rpy" value="0 1.57079632679 1.57079632679" />
+  <xacro:property name="link_front_right_wheel_link_inertial_mass_0_value" value="1.55830616496123" />
+  <xacro:property name="link_front_right_wheel_link_inertial_origin_0_xyz" value="-0.000282196686234248 0.0613279579299709 0.000113058958698342" />
+  <xacro:property name="link_front_right_wheel_link_inertial_origin_0_rpy" value="0 0 0" />
+  <xacro:property name="link_front_right_wheel_link_inertial_inertia_0_ixx" value="0.00835588598934043" />
+  <xacro:property name="link_front_right_wheel_link_inertial_inertia_0_ixy" value="-6.5860688027315E-07" />
+  <xacro:property name="link_front_right_wheel_link_inertial_inertia_0_ixz" value="-3.73866342561462E-06" />
+  <xacro:property name="link_front_right_wheel_link_inertial_inertia_0_iyy" value="0.0131006533828929" />
+  <xacro:property name="link_front_right_wheel_link_inertial_inertia_0_iyz" value="8.49263746401124E-07" />
+  <xacro:property name="link_front_right_wheel_link_inertial_inertia_0_izz" value="0.00835773873287842" />
+  <!-- Link: back_right_steering_link -->
+  <xacro:property name="link_back_right_steering_link_radius" value="0.025" />
+  <xacro:property name="link_back_right_steering_link_inertial_mass_0_value" value="0.554469856210505" />
+  <xacro:property name="link_back_right_steering_link_inertial_origin_0_xyz" value="-3.15923268445761E-06 0.0424244705029883 -0.0524546052946393" />
+  <xacro:property name="link_back_right_steering_link_inertial_origin_0_rpy" value="0 0 0" />
+  <xacro:property name="link_back_right_steering_link_inertial_inertia_0_ixx" value="0.000560566478987308" />
+  <xacro:property name="link_back_right_steering_link_inertial_inertia_0_ixy" value="-3.09023319314787E-08" />
+  <xacro:property name="link_back_right_steering_link_inertial_inertia_0_ixz" value="2.97793989119187E-08" />
+  <xacro:property name="link_back_right_steering_link_inertial_inertia_0_iyy" value="0.000539238754672639" />
+  <xacro:property name="link_back_right_steering_link_inertial_inertia_0_iyz" value="3.40566695719425E-06" />
+  <xacro:property name="link_back_right_steering_link_inertial_inertia_0_izz" value="0.000491894195200067" />
+  <!-- Link: back_right_wheel_link -->
+  <xacro:property name="link_back_right_wheel_link_cylinder_xyz" value="0.000308021903038 0.0685600010911 0.000109978020191" />
+  <xacro:property name="link_back_right_wheel_link_cylinder_rpy" value="0 1.57079632679 1.57079632679" />
+  <xacro:property name="link_back_right_wheel_link_inertial_mass_0_value" value="1.5583061724315" />
+  <xacro:property name="link_back_right_wheel_link_inertial_origin_0_xyz" value="0.000274417710271369 0.0613279575864227 -0.000130817450830711" />
+  <xacro:property name="link_back_right_wheel_link_inertial_origin_0_rpy" value="0 0 0" />
+  <xacro:property name="link_back_right_wheel_link_inertial_inertia_0_ixx" value="0.00835541790433353" />
+  <xacro:property name="link_back_right_wheel_link_inertial_inertia_0_ixy" value="6.03089845226322E-07" />
+  <xacro:property name="link_back_right_wheel_link_inertial_inertia_0_ixz" value="-3.59042628233229E-06" />
+  <xacro:property name="link_back_right_wheel_link_inertial_inertia_0_iyy" value="0.0131006533894266" />
+  <xacro:property name="link_back_right_wheel_link_inertial_inertia_0_iyz" value="-8.89548597661312E-07" />
+  <xacro:property name="link_back_right_wheel_link_inertial_inertia_0_izz" value="0.00835820682593188" />
+  <!-- Link: front_left_steering_link -->
+  <xacro:property name="link_front_left_steering_link_radius" value="0.025" />
+  <xacro:property name="link_front_left_steering_link_inertial_mass_0_value" value="0.554469856210505" />
+  <xacro:property name="link_front_left_steering_link_inertial_origin_0_xyz" value="3.15923268462415E-06 -0.0424244705024794 -0.0524546052946392" />
+  <xacro:property name="link_front_left_steering_link_inertial_origin_0_rpy" value="0 0 0" />
+  <xacro:property name="link_front_left_steering_link_inertial_inertia_0_ixx" value="0.000560566478987308" />
+  <xacro:property name="link_front_left_steering_link_inertial_inertia_0_ixy" value="-3.0902331931218E-08" />
+  <xacro:property name="link_front_left_steering_link_inertial_inertia_0_ixz" value="-2.97793989118636E-08" />
+  <xacro:property name="link_front_left_steering_link_inertial_inertia_0_iyy" value="0.000539238754672638" />
+  <xacro:property name="link_front_left_steering_link_inertial_inertia_0_iyz" value="-3.40566695719434E-06" />
+  <xacro:property name="link_front_left_steering_link_inertial_inertia_0_izz" value="0.000491894195200066" />
+  <!-- Link: front_left_wheel_link -->
+  <xacro:property name="link_front_left_wheel_link_cylinder_xyz" value="-0.000308021903038 -0.0685600010911 0.000109978020191" />
+  <xacro:property name="link_front_left_wheel_link_cylinder_rpy" value="0 1.57079632679 -1.57079632679" />
+  <xacro:property name="link_front_left_wheel_link_inertial_mass_0_value" value="1.55830614121036" />
+  <xacro:property name="link_front_left_wheel_link_inertial_origin_0_xyz" value="-0.000274419026007722 -0.0613279587848613 -0.000130819137951349" />
+  <xacro:property name="link_front_left_wheel_link_inertial_origin_0_rpy" value="0 0 0" />
+  <xacro:property name="link_front_left_wheel_link_inertial_inertia_0_ixx" value="0.00835541793677214" />
+  <xacro:property name="link_front_left_wheel_link_inertial_inertia_0_ixy" value="6.0309423636897E-07" />
+  <xacro:property name="link_front_left_wheel_link_inertial_inertia_0_ixz" value="3.59047904535273E-06" />
+  <xacro:property name="link_front_left_wheel_link_inertial_inertia_0_iyy" value="0.0131006533426921" />
+  <xacro:property name="link_front_left_wheel_link_inertial_inertia_0_iyz" value="8.89553079013513E-07" />
+  <xacro:property name="link_front_left_wheel_link_inertial_inertia_0_izz" value="0.00835820674781625" />
+  <!-- Link: back_left_steering_link -->
+  <xacro:property name="link_back_left_steering_link_radius" value="0.025" />
+  <xacro:property name="link_back_left_steering_link_inertial_mass_0_value" value="0.554469856268406" />
+  <xacro:property name="link_back_left_steering_link_inertial_origin_0_xyz" value="-4.34003277988149E-06 -0.0424244705000301 -0.0524917309491003" />
+  <xacro:property name="link_back_left_steering_link_inertial_origin_0_rpy" value="0 0 0" />
+  <xacro:property name="link_back_left_steering_link_inertial_inertia_0_ixx" value="0.000560561824500187" />
+  <xacro:property name="link_back_left_steering_link_inertial_inertia_0_ixy" value="4.05462009493804E-08" />
+  <xacro:property name="link_back_left_steering_link_inertial_inertia_0_ixz" value="-4.30117068375034E-08" />
+  <xacro:property name="link_back_left_steering_link_inertial_inertia_0_iyy" value="0.000539238754731833" />
+  <xacro:property name="link_back_left_steering_link_inertial_inertia_0_iyz" value="-3.10309355888949E-06" />
+  <xacro:property name="link_back_left_steering_link_inertial_inertia_0_izz" value="0.000491898849757682" />
+  <!-- Link: back_left_wheel_link -->
+  <xacro:property name="link_back_left_wheel_link_cylinder_xyz" value="0.0003307685256 -0.0685600010911 0.000122793018818" />
+  <xacro:property name="link_back_left_wheel_link_cylinder_rpy" value="0 1.57079632679 -1.57079632679" />
+  <xacro:property name="link_back_left_wheel_link_inertial_mass_0_value" value="1.55830610436698" />
+  <xacro:property name="link_back_left_wheel_link_inertial_origin_0_xyz" value="0.000282197956260499 -0.0613279602456375 0.000113059695933032" />
+  <xacro:property name="link_back_left_wheel_link_inertial_origin_0_rpy" value="0 0 0" />
+  <xacro:property name="link_back_left_wheel_link_inertial_inertia_0_ixx" value="0.00835588596965035" />
+  <xacro:property name="link_back_left_wheel_link_inertial_inertia_0_ixy" value="-6.58610929599069E-07" />
+  <xacro:property name="link_back_left_wheel_link_inertial_inertia_0_ixz" value="3.73869748639089E-06" />
+  <xacro:property name="link_back_left_wheel_link_inertial_inertia_0_iyy" value="0.0131006532908212" />
+  <xacro:property name="link_back_left_wheel_link_inertial_inertia_0_iyz" value="-8.49265952041755E-07" />
+  <xacro:property name="link_back_left_wheel_link_inertial_inertia_0_izz" value="0.0083577386599343" />
+  <!-- Joint: shoulder_yaw_joint -->
+  <xacro:property name="joint_shoulder_yaw_joint_origin_0_xyz" value="0.17253 0 0.14797" />
+  <xacro:property name="joint_shoulder_yaw_joint_origin_0_rpy" value="0 0 0" />
+  <xacro:property name="joint_shoulder_yaw_joint_axis_0_xyz" value="0 0 -1" />
+  <!-- Joint: shoulder_pitch_joint -->
+  <xacro:property name="joint_shoulder_pitch_joint_origin_0_xyz" value="-0.10715 0 0.076542" />
+  <xacro:property name="joint_shoulder_pitch_joint_origin_0_rpy" value="1.5708 1.5708 0" />
+  <xacro:property name="joint_shoulder_pitch_joint_axis_0_xyz" value="0 -1 0" />
+  <xacro:property name="joint_shoulder_pitch_joint_limit_0_lower" value="-1.57" />
+  <xacro:property name="joint_shoulder_pitch_joint_limit_0_upper" value="1.57" />
+  <xacro:property name="joint_shoulder_pitch_joint_limit_0_effort" value="10" />
+  <xacro:property name="joint_shoulder_pitch_joint_limit_0_velocity" value="1" />
+  <!-- Joint: elbow_pitch_joint -->
+  <xacro:property name="joint_elbow_pitch_joint_origin_0_xyz" value="-0.42291 0.0032138 0.0097054" />
+  <xacro:property name="joint_elbow_pitch_joint_origin_0_rpy" value="-0.60031 -1.5496 0.60041" />
+  <xacro:property name="joint_elbow_pitch_joint_axis_0_xyz" value="0 -1 0" />
+  <xacro:property name="joint_elbow_pitch_joint_limit_0_lower" value="-1.57" />
+  <xacro:property name="joint_elbow_pitch_joint_limit_0_upper" value="1.57" />
+  <xacro:property name="joint_elbow_pitch_joint_limit_0_effort" value="10" />
+  <xacro:property name="joint_elbow_pitch_joint_limit_0_velocity" value="1" />
+  <!-- Joint: elbow_roll_joint -->
+  <xacro:property name="joint_elbow_roll_joint_origin_0_xyz" value="-0.046 0.09095 -0.252" />
+  <xacro:property name="joint_elbow_roll_joint_origin_0_rpy" value="-1.557 -1.5708 3.1158" />
+  <xacro:property name="joint_elbow_roll_joint_axis_0_xyz" value="-1 0 0" />
+  <!-- Joint: wrist_pitch_joint -->
+  <xacro:property name="joint_wrist_pitch_joint_origin_0_xyz" value="0.6275 0.0024183 -0.20169" />
+  <xacro:property name="joint_wrist_pitch_joint_origin_0_rpy" value="-1.5708 0.01199 -1.5708" />
+  <xacro:property name="joint_wrist_pitch_joint_axis_0_xyz" value="0 1 0" />
+  <xacro:property name="joint_wrist_pitch_joint_limit_0_lower" value="-1.57" />
+  <xacro:property name="joint_wrist_pitch_joint_limit_0_upper" value="1.57" />
+  <xacro:property name="joint_wrist_pitch_joint_limit_0_effort" value="10" />
+  <xacro:property name="joint_wrist_pitch_joint_limit_0_velocity" value="1" />
+  <!-- Joint: wrist_roll_joint -->
+  <xacro:property name="joint_wrist_roll_joint_origin_0_xyz" value="-0.00381 -0.18515 0.12524" />
+  <xacro:property name="joint_wrist_roll_joint_origin_0_rpy" value="1.5871 -1.5404 -3.1416" />
+  <xacro:property name="joint_wrist_roll_joint_axis_0_xyz" value="1 0 0" />
+  <!-- Joint: front_right_steering_joint -->
+  <xacro:property name="joint_front_right_steering_joint_origin_0_xyz" value="0.4237 -0.51488 -0.048437" />
+  <xacro:property name="joint_front_right_steering_joint_origin_0_rpy" value="0 0 0" />
+  <xacro:property name="joint_front_right_steering_joint_axis_0_xyz" value="0 0 1" />
+  <xacro:property name="joint_front_right_steering_joint_limit_0_lower" value="-1.57" />
+  <xacro:property name="joint_front_right_steering_joint_limit_0_upper" value="1.57" />
+  <xacro:property name="joint_front_right_steering_joint_limit_0_effort" value="100" />
+  <xacro:property name="joint_front_right_steering_joint_limit_0_velocity" value="1" />
+  <!-- Joint: front_right_wheel_joint -->
+  <xacro:property name="joint_front_right_wheel_joint_origin_0_xyz" value="0.000212360752061935 -0.0574662142422728 -0.201583720606049" />
+  <xacro:property name="joint_front_right_wheel_joint_origin_0_rpy" value="0 0 0" />
+  <xacro:property name="joint_front_right_wheel_joint_axis_0_xyz" value="0 1 0" />
+  <!-- Joint: back_right_steering_joint -->
+  <xacro:property name="joint_back_right_steering_joint_origin_0_xyz" value="-0.4663 -0.51488 -0.025937" />
+  <xacro:property name="joint_back_right_steering_joint_origin_0_rpy" value="0 0 0" />
+  <xacro:property name="joint_back_right_steering_joint_axis_0_xyz" value="0 0 1" />
+  <xacro:property name="joint_back_right_steering_joint_limit_0_lower" value="-1.57" />
+  <xacro:property name="joint_back_right_steering_joint_limit_0_upper" value="1.57" />
+  <xacro:property name="joint_back_right_steering_joint_limit_0_effort" value="100" />
+  <xacro:property name="joint_back_right_steering_joint_limit_0_velocity" value="1" />
+  <!-- Joint: back_right_wheel_joint -->
+  <xacro:property name="joint_back_right_wheel_joint_origin_0_xyz" value="-0.00021041711699632 -0.0574662142420289 -0.201522792567001" />
+  <xacro:property name="joint_back_right_wheel_joint_origin_0_rpy" value="0 0 0" />
+  <xacro:property name="joint_back_right_wheel_joint_axis_0_xyz" value="0 1 0" />
+  <!-- Joint: front_left_steering_joint -->
+  <xacro:property name="joint_front_left_steering_joint_origin_0_xyz" value="0.4237 0.51488 -0.025938" />
+  <xacro:property name="joint_front_left_steering_joint_origin_0_rpy" value="0 0 0" />
+  <xacro:property name="joint_front_left_steering_joint_axis_0_xyz" value="0 0 1" />
+  <xacro:property name="joint_front_left_steering_joint_limit_0_lower" value="-1.57" />
+  <xacro:property name="joint_front_left_steering_joint_limit_0_upper" value="1.57" />
+  <xacro:property name="joint_front_left_steering_joint_limit_0_effort" value="100" />
+  <xacro:property name="joint_front_left_steering_joint_limit_0_velocity" value="1" />
+  <!-- Joint: front_left_wheel_joint -->
+  <xacro:property name="joint_front_left_wheel_joint_origin_0_xyz" value="0.000210417116996542 0.0574662142421208 -0.201522792567001" />
+  <xacro:property name="joint_front_left_wheel_joint_origin_0_rpy" value="0 0 0" />
+  <xacro:property name="joint_front_left_wheel_joint_axis_0_xyz" value="0 -1 0" />
+  <!-- Joint: back_left_steering_joint -->
+  <xacro:property name="joint_back_left_steering_joint_origin_0_xyz" value="-0.466299868071487 0.514883785757828 -0.0484375000000003" />
+  <xacro:property name="joint_back_left_steering_joint_origin_0_rpy" value="0 0 0" />
+  <xacro:property name="joint_back_left_steering_joint_axis_0_xyz" value="0 0 1" />
+  <xacro:property name="joint_back_left_steering_joint_limit_0_lower" value="-1.57" />
+  <xacro:property name="joint_back_left_steering_joint_limit_0_upper" value="1.57" />
+  <xacro:property name="joint_back_left_steering_joint_limit_0_effort" value="100" />
+  <xacro:property name="joint_back_left_steering_joint_limit_0_velocity" value="1" />
+  <!-- Joint: back_left_wheel_joint -->
+  <xacro:property name="joint_back_left_wheel_joint_origin_0_xyz" value="-0.000212360752061991 0.0574662142421849 -0.201583720606049" />
+  <xacro:property name="joint_back_left_wheel_joint_origin_0_rpy" value="0 0 0" />
+  <xacro:property name="joint_back_left_wheel_joint_axis_0_xyz" value="0 -1 0" />
+  <!-- BODY ASSEMBLY -->
+  <xacro:include filename="utils.urdf.xacro" />
+  <xacro:include filename="body/materials.urdf.xacro" />
+  <link name="rover_origin" />
+  <joint name="rover_origin_to_cad" type="fixed">
+    <parent link="rover_origin" />
+    <child link="base_link" />
+    <origin xyz="${-origin_x} ${-origin_y} ${-origin_z}" rpy="${cad_rpy}" />
+  </joint>
+  <xacro:include filename="body/base.urdf.xacro" />
+  <xacro:include filename="body/wheels.urdf.xacro" />
+  <xacro:include filename="body/suspension.urdf.xacro" />
+  <xacro:include filename="body/arm.urdf.xacro" />
+  <!-- CONTROL ASSEMBLY: preview omits hardware; production uses CAN; simulation uses Gazebo ros2_control. -->
+  <xacro:include filename="control/ros.urdf" />
+  <xacro:include filename="control/gazebo.urdf" />
+</robot>

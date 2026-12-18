@@ -1,0 +1,39 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="rover_description">
+  <link name="base_link">
+    <inertial>
+      <origin xyz="${link_base_link_inertial_origin_0_xyz}" rpy="${link_base_link_inertial_origin_0_rpy}" />
+      <mass value="${link_base_link_inertial_mass_0_value}" />
+      <inertia ixx="${link_base_link_inertial_inertia_0_ixx}" ixy="${link_base_link_inertial_inertia_0_ixy}" ixz="${link_base_link_inertial_inertia_0_ixz}" iyy="${link_base_link_inertial_inertia_0_iyy}" iyz="${link_base_link_inertial_inertia_0_iyz}" izz="${link_base_link_inertial_inertia_0_izz}" />
+    </inertial>
+    <xacro:if value="${mesh_visuals}">
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="file://${mesh_root}/${mesh_level}/meshes/base_link.STL" />
+        </geometry>
+        <material name="link_base_link_material" />
+      </visual>
+    </xacro:if>
+    <xacro:if value="${mesh_collisions}">
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="file://${mesh_root}/${mesh_level}/meshes/base_link.STL" />
+        </geometry>
+      </collision>
+    </xacro:if>
+    <xacro:if value="${use_cylinders}">
+      <xacro:if value="${enabled['arm']}">
+        <xacro:linkage_geometry end="${joint_shoulder_yaw_joint_origin_0_xyz}" radius="${link_base_link_radius * link_radius_scale}" material="link_base_link_material" />
+      </xacro:if>
+      <xacro:linkage_geometry end="${joint_front_right_steering_joint_origin_0_xyz}" radius="${link_base_link_radius * link_radius_scale}" material="link_base_link_material" />
+      <xacro:linkage_geometry end="${joint_back_right_steering_joint_origin_0_xyz}" radius="${link_base_link_radius * link_radius_scale}" material="link_base_link_material" />
+      <xacro:linkage_geometry end="${joint_front_left_steering_joint_origin_0_xyz}" radius="${link_base_link_radius * link_radius_scale}" material="link_base_link_material" />
+      <xacro:linkage_geometry end="${joint_back_left_steering_joint_origin_0_xyz}" radius="${link_base_link_radius * link_radius_scale}" material="link_base_link_material" />
+      <xacro:unless value="${(enabled['arm']) or (True) or (True) or (True) or (True)}">
+        <xacro:cylinder_geometry radius="${link_base_link_radius * link_radius_scale}" length="0.002" xyz="0 0 0" rpy="0 0 0" material="link_base_link_material" />
+      </xacro:unless>
+    </xacro:if>
+  </link>
+</robot>
