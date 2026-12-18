@@ -1,0 +1,112 @@
+# EDIT THIS FILE for this rover only. Regeneration replaces these local edits.
+# EDIT urdf_viewer_pkg/config/rover.yaml for shared defaults on FUTURE runs.
+# The processor reads that file on every run; YAML edits need no rebuild.
+# With --profile, the selected YAML supplies those defaults instead.
+# Hardware values are read at Xacro expansion; controller YAML is generated during processing.
+schema_version: 3
+defaults:
+  configuration: ERC_Arm
+  mast: auto
+environment:
+  mode: preview
+  geometry: cylinders
+configurations:
+  ERC_Science:
+    arm: true
+    drill: true
+    payload: true
+    autonomy: false
+    mast: true
+  ERC_Arm:
+    arm: true
+    drill: true
+    payload: true
+    autonomy: false
+    mast: true
+  ERC_Autonomy:
+    arm: true
+    drill: true
+    payload: true
+    autonomy: true
+    mast: true
+  URC_Science:
+    arm: false
+    drill: false
+    payload: true
+    autonomy: false
+    mast: true
+  URC_Arm:
+    arm: true
+    drill: false
+    payload: false
+    autonomy: false
+    mast: true
+  URC_Autonomy:
+    arm: false
+    drill: false
+    payload: false
+    autonomy: true
+    mast: true
+hardware:
+  wheels:
+    system_name: SwerveDriveInterface
+    production_plugin: null
+    simulation_plugin: gz_ros2_control/GazeboSimSystem
+    can_path: can0
+    rpm_multiplier: 1
+    command_interface: velocity
+    command_min: -15
+    command_max: 15
+    state_interfaces:
+    - position
+    - velocity
+    can_ids:
+      front_left: null
+      front_right: null
+      back_left: null
+      back_right: null
+  steering:
+    system_name: SwerveSteeringInterface
+    production_plugin: null
+    simulation_plugin: gz_ros2_control/GazeboSimSystem
+    can_path: can0
+    multiplier: 1
+    command_interface: position
+    state_interfaces:
+    - position
+    - velocity
+    can_ids:
+      front_left: null
+      front_right: null
+      back_left: null
+      back_right: null
+  sil:
+    enabled: true
+    system_name: SIL
+    plugin: sil_interface/SILSystemHardware
+    can_path: can0
+    device_id: '0x0A08C050'
+    command_interfaces:
+    - red
+    - green
+    - blue
+    - brightness
+    link_name: processor_sil_link
+    joint_name: sil
+    preferred_parent: ''
+gazebo:
+  plugin_name: gz_ros2_control::GazeboSimROS2ControlPlugin
+  plugin_library: libgz_ros2_control-system.so
+controllers:
+  manager_update_rate: 100
+  joint_state_name: joint_state_broadcaster
+  joint_state_type: joint_state_broadcaster/JointStateBroadcaster
+  drive_name: diff_drive_controller
+  drive_type: diff_drive_controller/DiffDriveController
+  steering_name: steering_hold_controller
+  steering_type: position_controllers/JointGroupPositionController
+  sil_name: sil_controller
+  sil_type: sil_interface/SILController
+mesh:
+  low_available: false
+  target_faces: null

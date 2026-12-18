@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="rover_description">
+  <xacro:macro name="cylinder_geometry" params="radius length xyz rpy material">
+    <xacro:unless value="${mesh_visuals}">
+      <visual>
+        <origin xyz="${xyz}" rpy="${rpy}" />
+        <geometry>
+          <cylinder radius="${radius}" length="${length}" />
+        </geometry>
+        <material name="${material}" />
+      </visual>
+    </xacro:unless>
+    <xacro:unless value="${mesh_collisions}">
+      <collision>
+        <origin xyz="${xyz}" rpy="${rpy}" />
+        <geometry>
+          <cylinder radius="${radius}" length="${length}" />
+        </geometry>
+      </collision>
+    </xacro:unless>
+  </xacro:macro>
+  <xacro:macro name="linkage_geometry" params="end radius material">
+    <xacro:property name="segment_x" value="${float(end.split()[0]) * link_length_scale}" />
+    <xacro:property name="segment_y" value="${float(end.split()[1]) * link_length_scale}" />
+    <xacro:property name="segment_z" value="${float(end.split()[2]) * link_length_scale}" />
+    <xacro:property name="segment_length" value="${sqrt(segment_x**2 + segment_y**2 + segment_z**2)}" />
+    <xacro:cylinder_geometry radius="${radius}" length="${max(segment_length, 0.002)}" xyz="${segment_x/2} ${segment_y/2} ${segment_z/2}" rpy="0 ${atan2(sqrt(segment_x**2 + segment_y**2), segment_z)} ${atan2(segment_y, segment_x)}" material="${material}" />
+  </xacro:macro>
+</robot>

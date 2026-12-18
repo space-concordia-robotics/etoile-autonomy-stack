@@ -1,0 +1,48 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="rover_description">
+  <material name="link_base_link_material">
+    <color rgba="${link_base_link_color}" />
+  </material>
+  <material name="link_shoulder_yaw_link_material">
+    <color rgba="${link_shoulder_yaw_link_color}" />
+  </material>
+  <material name="link_shoulder_pitch_link_material">
+    <color rgba="${link_shoulder_pitch_link_color}" />
+  </material>
+  <material name="link_elbow_pitch_link_material">
+    <color rgba="${link_elbow_pitch_link_color}" />
+  </material>
+  <material name="link_elbow_roll_link_material">
+    <color rgba="${link_elbow_roll_link_color}" />
+  </material>
+  <material name="link_wrist_pitch_link_material">
+    <color rgba="${link_wrist_pitch_link_color}" />
+  </material>
+  <material name="link_wrist_roll_link_material">
+    <color rgba="${link_wrist_roll_link_color}" />
+  </material>
+  <material name="link_front_right_steering_link_material">
+    <color rgba="${link_front_right_steering_link_color}" />
+  </material>
+  <material name="link_front_right_wheel_link_material">
+    <color rgba="${link_front_right_wheel_link_color}" />
+  </material>
+  <material name="link_back_right_steering_link_material">
+    <color rgba="${link_back_right_steering_link_color}" />
+  </material>
+  <material name="link_back_right_wheel_link_material">
+    <color rgba="${link_back_right_wheel_link_color}" />
+  </material>
+  <material name="link_front_left_steering_link_material">
+    <color rgba="${link_front_left_steering_link_color}" />
+  </material>
+  <material name="link_front_left_wheel_link_material">
+    <color rgba="${link_front_left_wheel_link_color}" />
+  </material>
+  <material name="link_back_left_steering_link_material">
+    <color rgba="${link_back_left_steering_link_color}" />
+  </material>
+  <material name="link_back_left_wheel_link_material">
+    <color rgba="${link_back_left_wheel_link_color}" />
+  </material>
+</robot>

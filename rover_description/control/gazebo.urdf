@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <!-- Gazebo uses ros2_control too. Only the hardware backend changes. -->
+  <xacro:if value="${selected_mode == 'simulation'}">
+    <gazebo>
+      <plugin name="${metadata['gazebo']['plugin_name']}" filename="${metadata['gazebo']['plugin_library']}">
+        <parameters>${xacro.abs_filename('controllers.simulation.yaml')}</parameters>
+        <!-- Make simulated position-controlled steering resist skid forces.
+             1.0 is the fastest non-oscillating gain supported by gz_ros2_control. -->
+        <position_proportional_gain>1.0</position_proportional_gain>
+      </plugin>
+    </gazebo>
+  </xacro:if>
+</robot>

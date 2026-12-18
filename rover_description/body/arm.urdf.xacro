@@ -1,0 +1,253 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="rover_description">
+  <xacro:if value="${enabled['arm']}">
+    <link name="shoulder_yaw_link">
+      <inertial>
+        <origin xyz="${link_shoulder_yaw_link_inertial_origin_0_xyz}" rpy="${link_shoulder_yaw_link_inertial_origin_0_rpy}" />
+        <mass value="${link_shoulder_yaw_link_inertial_mass_0_value}" />
+        <inertia ixx="${link_shoulder_yaw_link_inertial_inertia_0_ixx}" ixy="${link_shoulder_yaw_link_inertial_inertia_0_ixy}" ixz="${link_shoulder_yaw_link_inertial_inertia_0_ixz}" iyy="${link_shoulder_yaw_link_inertial_inertia_0_iyy}" iyz="${link_shoulder_yaw_link_inertial_inertia_0_iyz}" izz="${link_shoulder_yaw_link_inertial_inertia_0_izz}" />
+      </inertial>
+      <xacro:if value="${mesh_visuals}">
+        <visual>
+          <origin xyz="0 0 0" rpy="0 0 0" />
+          <geometry>
+            <mesh filename="file://${mesh_root}/${mesh_level}/meshes/shoulder_yaw_link.STL" />
+          </geometry>
+          <material name="link_shoulder_yaw_link_material" />
+        </visual>
+      </xacro:if>
+      <xacro:if value="${mesh_collisions}">
+        <collision>
+          <origin xyz="0 0 0" rpy="0 0 0" />
+          <geometry>
+            <mesh filename="file://${mesh_root}/${mesh_level}/meshes/shoulder_yaw_link.STL" />
+          </geometry>
+        </collision>
+      </xacro:if>
+      <xacro:if value="${use_cylinders}">
+        <xacro:if value="${enabled['arm']}">
+          <xacro:linkage_geometry end="${joint_shoulder_pitch_joint_origin_0_xyz}" radius="${link_shoulder_yaw_link_radius * link_radius_scale}" material="link_shoulder_yaw_link_material" />
+        </xacro:if>
+        <xacro:unless value="${(enabled['arm'])}">
+          <xacro:cylinder_geometry radius="${link_shoulder_yaw_link_radius * link_radius_scale}" length="0.002" xyz="0 0 0" rpy="0 0 0" material="link_shoulder_yaw_link_material" />
+        </xacro:unless>
+      </xacro:if>
+    </link>
+  </xacro:if>
+  <xacro:if value="${enabled['arm']}">
+    <link name="shoulder_pitch_link">
+      <inertial>
+        <origin xyz="${link_shoulder_pitch_link_inertial_origin_0_xyz}" rpy="${link_shoulder_pitch_link_inertial_origin_0_rpy}" />
+        <mass value="${link_shoulder_pitch_link_inertial_mass_0_value}" />
+        <inertia ixx="${link_shoulder_pitch_link_inertial_inertia_0_ixx}" ixy="${link_shoulder_pitch_link_inertial_inertia_0_ixy}" ixz="${link_shoulder_pitch_link_inertial_inertia_0_ixz}" iyy="${link_shoulder_pitch_link_inertial_inertia_0_iyy}" iyz="${link_shoulder_pitch_link_inertial_inertia_0_iyz}" izz="${link_shoulder_pitch_link_inertial_inertia_0_izz}" />
+      </inertial>
+      <xacro:if value="${mesh_visuals}">
+        <visual>
+          <origin xyz="0 0 0" rpy="0 0 0" />
+          <geometry>
+            <mesh filename="file://${mesh_root}/${mesh_level}/meshes/shoulder_pitch_link.STL" />
+          </geometry>
+          <material name="link_shoulder_pitch_link_material" />
+        </visual>
+      </xacro:if>
+      <xacro:if value="${mesh_collisions}">
+        <collision>
+          <origin xyz="0 0 0" rpy="0 0 0" />
+          <geometry>
+            <mesh filename="file://${mesh_root}/${mesh_level}/meshes/shoulder_pitch_link.STL" />
+          </geometry>
+        </collision>
+      </xacro:if>
+      <xacro:if value="${use_cylinders}">
+        <xacro:if value="${enabled['arm']}">
+          <xacro:linkage_geometry end="${joint_elbow_pitch_joint_origin_0_xyz}" radius="${link_shoulder_pitch_link_radius * link_radius_scale}" material="link_shoulder_pitch_link_material" />
+        </xacro:if>
+        <xacro:unless value="${(enabled['arm'])}">
+          <xacro:cylinder_geometry radius="${link_shoulder_pitch_link_radius * link_radius_scale}" length="0.002" xyz="0 0 0" rpy="0 0 0" material="link_shoulder_pitch_link_material" />
+        </xacro:unless>
+      </xacro:if>
+    </link>
+  </xacro:if>
+  <xacro:if value="${enabled['arm']}">
+    <link name="elbow_pitch_link">
+      <inertial>
+        <origin xyz="${link_elbow_pitch_link_inertial_origin_0_xyz}" rpy="${link_elbow_pitch_link_inertial_origin_0_rpy}" />
+        <mass value="${link_elbow_pitch_link_inertial_mass_0_value}" />
+        <inertia ixx="${link_elbow_pitch_link_inertial_inertia_0_ixx}" ixy="${link_elbow_pitch_link_inertial_inertia_0_ixy}" ixz="${link_elbow_pitch_link_inertial_inertia_0_ixz}" iyy="${link_elbow_pitch_link_inertial_inertia_0_iyy}" iyz="${link_elbow_pitch_link_inertial_inertia_0_iyz}" izz="${link_elbow_pitch_link_inertial_inertia_0_izz}" />
+      </inertial>
+      <xacro:if value="${mesh_visuals}">
+        <visual>
+          <origin xyz="0 0 0" rpy="0 0 0" />
+          <geometry>
+            <mesh filename="file://${mesh_root}/${mesh_level}/meshes/elbow_pitch_link.STL" />
+          </geometry>
+          <material name="link_elbow_pitch_link_material" />
+        </visual>
+      </xacro:if>
+      <xacro:if value="${mesh_collisions}">
+        <collision>
+          <origin xyz="0 0 0" rpy="0 0 0" />
+          <geometry>
+            <mesh filename="file://${mesh_root}/${mesh_level}/meshes/elbow_pitch_link.STL" />
+          </geometry>
+        </collision>
+      </xacro:if>
+      <xacro:if value="${use_cylinders}">
+        <xacro:if value="${enabled['arm']}">
+          <xacro:linkage_geometry end="${joint_elbow_roll_joint_origin_0_xyz}" radius="${link_elbow_pitch_link_radius * link_radius_scale}" material="link_elbow_pitch_link_material" />
+        </xacro:if>
+        <xacro:unless value="${(enabled['arm'])}">
+          <xacro:cylinder_geometry radius="${link_elbow_pitch_link_radius * link_radius_scale}" length="0.002" xyz="0 0 0" rpy="0 0 0" material="link_elbow_pitch_link_material" />
+        </xacro:unless>
+      </xacro:if>
+    </link>
+  </xacro:if>
+  <xacro:if value="${enabled['arm']}">
+    <link name="elbow_roll_link">
+      <inertial>
+        <origin xyz="${link_elbow_roll_link_inertial_origin_0_xyz}" rpy="${link_elbow_roll_link_inertial_origin_0_rpy}" />
+        <mass value="${link_elbow_roll_link_inertial_mass_0_value}" />
+        <inertia ixx="${link_elbow_roll_link_inertial_inertia_0_ixx}" ixy="${link_elbow_roll_link_inertial_inertia_0_ixy}" ixz="${link_elbow_roll_link_inertial_inertia_0_ixz}" iyy="${link_elbow_roll_link_inertial_inertia_0_iyy}" iyz="${link_elbow_roll_link_inertial_inertia_0_iyz}" izz="${link_elbow_roll_link_inertial_inertia_0_izz}" />
+      </inertial>
+      <xacro:if value="${mesh_visuals}">
+        <visual>
+          <origin xyz="0 0 0" rpy="0 0 0" />
+          <geometry>
+            <mesh filename="file://${mesh_root}/${mesh_level}/meshes/elbow_roll_link.STL" />
+          </geometry>
+          <material name="link_elbow_roll_link_material" />
+        </visual>
+      </xacro:if>
+      <xacro:if value="${mesh_collisions}">
+        <collision>
+          <origin xyz="0 0 0" rpy="0 0 0" />
+          <geometry>
+            <mesh filename="file://${mesh_root}/${mesh_level}/meshes/elbow_roll_link.STL" />
+          </geometry>
+        </collision>
+      </xacro:if>
+      <xacro:if value="${use_cylinders}">
+        <xacro:if value="${enabled['arm']}">
+          <xacro:linkage_geometry end="${joint_wrist_pitch_joint_origin_0_xyz}" radius="${link_elbow_roll_link_radius * link_radius_scale}" material="link_elbow_roll_link_material" />
+        </xacro:if>
+        <xacro:unless value="${(enabled['arm'])}">
+          <xacro:cylinder_geometry radius="${link_elbow_roll_link_radius * link_radius_scale}" length="0.002" xyz="0 0 0" rpy="0 0 0" material="link_elbow_roll_link_material" />
+        </xacro:unless>
+      </xacro:if>
+    </link>
+  </xacro:if>
+  <xacro:if value="${enabled['arm']}">
+    <link name="wrist_pitch_link">
+      <inertial>
+        <origin xyz="${link_wrist_pitch_link_inertial_origin_0_xyz}" rpy="${link_wrist_pitch_link_inertial_origin_0_rpy}" />
+        <mass value="${link_wrist_pitch_link_inertial_mass_0_value}" />
+        <inertia ixx="${link_wrist_pitch_link_inertial_inertia_0_ixx}" ixy="${link_wrist_pitch_link_inertial_inertia_0_ixy}" ixz="${link_wrist_pitch_link_inertial_inertia_0_ixz}" iyy="${link_wrist_pitch_link_inertial_inertia_0_iyy}" iyz="${link_wrist_pitch_link_inertial_inertia_0_iyz}" izz="${link_wrist_pitch_link_inertial_inertia_0_izz}" />
+      </inertial>
+      <xacro:if value="${mesh_visuals}">
+        <visual>
+          <origin xyz="0 0 0" rpy="0 0 0" />
+          <geometry>
+            <mesh filename="file://${mesh_root}/${mesh_level}/meshes/wrist_pitch_link.STL" />
+          </geometry>
+          <material name="link_wrist_pitch_link_material" />
+        </visual>
+      </xacro:if>
+      <xacro:if value="${mesh_collisions}">
+        <collision>
+          <origin xyz="0 0 0" rpy="0 0 0" />
+          <geometry>
+            <mesh filename="file://${mesh_root}/${mesh_level}/meshes/wrist_pitch_link.STL" />
+          </geometry>
+        </collision>
+      </xacro:if>
+      <xacro:if value="${use_cylinders}">
+        <xacro:if value="${enabled['arm']}">
+          <xacro:linkage_geometry end="${joint_wrist_roll_joint_origin_0_xyz}" radius="${link_wrist_pitch_link_radius * link_radius_scale}" material="link_wrist_pitch_link_material" />
+        </xacro:if>
+        <xacro:unless value="${(enabled['arm'])}">
+          <xacro:cylinder_geometry radius="${link_wrist_pitch_link_radius * link_radius_scale}" length="0.002" xyz="0 0 0" rpy="0 0 0" material="link_wrist_pitch_link_material" />
+        </xacro:unless>
+      </xacro:if>
+    </link>
+  </xacro:if>
+  <xacro:if value="${enabled['arm']}">
+    <link name="wrist_roll_link">
+      <inertial>
+        <origin xyz="${link_wrist_roll_link_inertial_origin_0_xyz}" rpy="${link_wrist_roll_link_inertial_origin_0_rpy}" />
+        <mass value="${link_wrist_roll_link_inertial_mass_0_value}" />
+        <inertia ixx="${link_wrist_roll_link_inertial_inertia_0_ixx}" ixy="${link_wrist_roll_link_inertial_inertia_0_ixy}" ixz="${link_wrist_roll_link_inertial_inertia_0_ixz}" iyy="${link_wrist_roll_link_inertial_inertia_0_iyy}" iyz="${link_wrist_roll_link_inertial_inertia_0_iyz}" izz="${link_wrist_roll_link_inertial_inertia_0_izz}" />
+      </inertial>
+      <xacro:if value="${mesh_visuals}">
+        <visual>
+          <origin xyz="0 0 0" rpy="0 0 0" />
+          <geometry>
+            <mesh filename="file://${mesh_root}/${mesh_level}/meshes/wrist_roll_link.STL" />
+          </geometry>
+          <material name="link_wrist_roll_link_material" />
+        </visual>
+      </xacro:if>
+      <xacro:if value="${mesh_collisions}">
+        <collision>
+          <origin xyz="0 0 0" rpy="0 0 0" />
+          <geometry>
+            <mesh filename="file://${mesh_root}/${mesh_level}/meshes/wrist_roll_link.STL" />
+          </geometry>
+        </collision>
+      </xacro:if>
+      <xacro:if value="${use_cylinders}">
+        <xacro:cylinder_geometry radius="${link_wrist_roll_link_radius * link_radius_scale}" length="${link_wrist_roll_link_length * link_length_scale}" xyz="${link_wrist_roll_link_cylinder_xyz}" rpy="${link_wrist_roll_link_cylinder_rpy}" material="link_wrist_roll_link_material" />
+      </xacro:if>
+    </link>
+  </xacro:if>
+  <xacro:if value="${enabled['arm']}">
+    <joint name="shoulder_yaw_joint" type="continuous">
+      <origin xyz="${joint_shoulder_yaw_joint_origin_0_xyz}" rpy="${joint_shoulder_yaw_joint_origin_0_rpy}" />
+      <parent link="base_link" />
+      <child link="shoulder_yaw_link" />
+      <axis xyz="${joint_shoulder_yaw_joint_axis_0_xyz}" />
+    </joint>
+  </xacro:if>
+  <xacro:if value="${enabled['arm']}">
+    <joint name="shoulder_pitch_joint" type="revolute">
+      <origin xyz="${joint_shoulder_pitch_joint_origin_0_xyz}" rpy="${joint_shoulder_pitch_joint_origin_0_rpy}" />
+      <parent link="shoulder_yaw_link" />
+      <child link="shoulder_pitch_link" />
+      <axis xyz="${joint_shoulder_pitch_joint_axis_0_xyz}" />
+      <limit lower="${joint_shoulder_pitch_joint_limit_0_lower}" upper="${joint_shoulder_pitch_joint_limit_0_upper}" effort="${joint_shoulder_pitch_joint_limit_0_effort}" velocity="${joint_shoulder_pitch_joint_limit_0_velocity}" />
+    </joint>
+  </xacro:if>
+  <xacro:if value="${enabled['arm']}">
+    <joint name="elbow_pitch_joint" type="revolute">
+      <origin xyz="${joint_elbow_pitch_joint_origin_0_xyz}" rpy="${joint_elbow_pitch_joint_origin_0_rpy}" />
+      <parent link="shoulder_pitch_link" />
+      <child link="elbow_pitch_link" />
+      <axis xyz="${joint_elbow_pitch_joint_axis_0_xyz}" />
+      <limit lower="${joint_elbow_pitch_joint_limit_0_lower}" upper="${joint_elbow_pitch_joint_limit_0_upper}" effort="${joint_elbow_pitch_joint_limit_0_effort}" velocity="${joint_elbow_pitch_joint_limit_0_velocity}" />
+    </joint>
+  </xacro:if>
+  <xacro:if value="${enabled['arm']}">
+    <joint name="elbow_roll_joint" type="continuous">
+      <origin xyz="${joint_elbow_roll_joint_origin_0_xyz}" rpy="${joint_elbow_roll_joint_origin_0_rpy}" />
+      <parent link="elbow_pitch_link" />
+      <child link="elbow_roll_link" />
+      <axis xyz="${joint_elbow_roll_joint_axis_0_xyz}" />
+    </joint>
+  </xacro:if>
+  <xacro:if value="${enabled['arm']}">
+    <joint name="wrist_pitch_joint" type="revolute">
+      <origin xyz="${joint_wrist_pitch_joint_origin_0_xyz}" rpy="${joint_wrist_pitch_joint_origin_0_rpy}" />
+      <parent link="elbow_roll_link" />
+      <child link="wrist_pitch_link" />
+      <axis xyz="${joint_wrist_pitch_joint_axis_0_xyz}" />
+      <limit lower="${joint_wrist_pitch_joint_limit_0_lower}" upper="${joint_wrist_pitch_joint_limit_0_upper}" effort="${joint_wrist_pitch_joint_limit_0_effort}" velocity="${joint_wrist_pitch_joint_limit_0_velocity}" />
+    </joint>
+  </xacro:if>
+  <xacro:if value="${enabled['arm']}">
+    <joint name="wrist_roll_joint" type="continuous">
+      <origin xyz="${joint_wrist_roll_joint_origin_0_xyz}" rpy="${joint_wrist_roll_joint_origin_0_rpy}" />
+      <parent link="wrist_pitch_link" />
+      <child link="wrist_roll_link" />
+      <axis xyz="${joint_wrist_roll_joint_axis_0_xyz}" />
+    </joint>
+  </xacro:if>
+</robot>

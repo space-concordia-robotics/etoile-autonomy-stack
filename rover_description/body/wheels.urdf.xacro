@@ -1,0 +1,135 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="rover_description">
+  <link name="front_right_wheel_link">
+    <inertial>
+      <origin xyz="${link_front_right_wheel_link_inertial_origin_0_xyz}" rpy="${link_front_right_wheel_link_inertial_origin_0_rpy}" />
+      <mass value="${link_front_right_wheel_link_inertial_mass_0_value}" />
+      <inertia ixx="${link_front_right_wheel_link_inertial_inertia_0_ixx}" ixy="${link_front_right_wheel_link_inertial_inertia_0_ixy}" ixz="${link_front_right_wheel_link_inertial_inertia_0_ixz}" iyy="${link_front_right_wheel_link_inertial_inertia_0_iyy}" iyz="${link_front_right_wheel_link_inertial_inertia_0_iyz}" izz="${link_front_right_wheel_link_inertial_inertia_0_izz}" />
+    </inertial>
+    <xacro:if value="${mesh_visuals}">
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="file://${mesh_root}/${mesh_level}/meshes/fr_wheel_link.STL" />
+        </geometry>
+        <material name="link_front_right_wheel_link_material" />
+      </visual>
+    </xacro:if>
+    <xacro:if value="${mesh_collisions}">
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="file://${mesh_root}/${mesh_level}/meshes/fr_wheel_link.STL" />
+        </geometry>
+      </collision>
+    </xacro:if>
+    <xacro:if value="${use_cylinders}">
+      <xacro:cylinder_geometry radius="${wheel_radius}" length="${wheel_width}" xyz="${link_front_right_wheel_link_cylinder_xyz}" rpy="${link_front_right_wheel_link_cylinder_rpy}" material="link_front_right_wheel_link_material" />
+    </xacro:if>
+  </link>
+  <link name="back_right_wheel_link">
+    <inertial>
+      <origin xyz="${link_back_right_wheel_link_inertial_origin_0_xyz}" rpy="${link_back_right_wheel_link_inertial_origin_0_rpy}" />
+      <mass value="${link_back_right_wheel_link_inertial_mass_0_value}" />
+      <inertia ixx="${link_back_right_wheel_link_inertial_inertia_0_ixx}" ixy="${link_back_right_wheel_link_inertial_inertia_0_ixy}" ixz="${link_back_right_wheel_link_inertial_inertia_0_ixz}" iyy="${link_back_right_wheel_link_inertial_inertia_0_iyy}" iyz="${link_back_right_wheel_link_inertial_inertia_0_iyz}" izz="${link_back_right_wheel_link_inertial_inertia_0_izz}" />
+    </inertial>
+    <xacro:if value="${mesh_visuals}">
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="file://${mesh_root}/${mesh_level}/meshes/br_wheel_link.STL" />
+        </geometry>
+        <material name="link_back_right_wheel_link_material" />
+      </visual>
+    </xacro:if>
+    <xacro:if value="${mesh_collisions}">
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="file://${mesh_root}/${mesh_level}/meshes/br_wheel_link.STL" />
+        </geometry>
+      </collision>
+    </xacro:if>
+    <xacro:if value="${use_cylinders}">
+      <xacro:cylinder_geometry radius="${wheel_radius}" length="${wheel_width}" xyz="${link_back_right_wheel_link_cylinder_xyz}" rpy="${link_back_right_wheel_link_cylinder_rpy}" material="link_back_right_wheel_link_material" />
+    </xacro:if>
+  </link>
+  <link name="front_left_wheel_link">
+    <inertial>
+      <origin xyz="${link_front_left_wheel_link_inertial_origin_0_xyz}" rpy="${link_front_left_wheel_link_inertial_origin_0_rpy}" />
+      <mass value="${link_front_left_wheel_link_inertial_mass_0_value}" />
+      <inertia ixx="${link_front_left_wheel_link_inertial_inertia_0_ixx}" ixy="${link_front_left_wheel_link_inertial_inertia_0_ixy}" ixz="${link_front_left_wheel_link_inertial_inertia_0_ixz}" iyy="${link_front_left_wheel_link_inertial_inertia_0_iyy}" iyz="${link_front_left_wheel_link_inertial_inertia_0_iyz}" izz="${link_front_left_wheel_link_inertial_inertia_0_izz}" />
+    </inertial>
+    <xacro:if value="${mesh_visuals}">
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="file://${mesh_root}/${mesh_level}/meshes/fl_wheel_link.STL" />
+        </geometry>
+        <material name="link_front_left_wheel_link_material" />
+      </visual>
+    </xacro:if>
+    <xacro:if value="${mesh_collisions}">
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="file://${mesh_root}/${mesh_level}/meshes/fl_wheel_link.STL" />
+        </geometry>
+      </collision>
+    </xacro:if>
+    <xacro:if value="${use_cylinders}">
+      <xacro:cylinder_geometry radius="${wheel_radius}" length="${wheel_width}" xyz="${link_front_left_wheel_link_cylinder_xyz}" rpy="${link_front_left_wheel_link_cylinder_rpy}" material="link_front_left_wheel_link_material" />
+    </xacro:if>
+  </link>
+  <link name="back_left_wheel_link">
+    <inertial>
+      <origin xyz="${link_back_left_wheel_link_inertial_origin_0_xyz}" rpy="${link_back_left_wheel_link_inertial_origin_0_rpy}" />
+      <mass value="${link_back_left_wheel_link_inertial_mass_0_value}" />
+      <inertia ixx="${link_back_left_wheel_link_inertial_inertia_0_ixx}" ixy="${link_back_left_wheel_link_inertial_inertia_0_ixy}" ixz="${link_back_left_wheel_link_inertial_inertia_0_ixz}" iyy="${link_back_left_wheel_link_inertial_inertia_0_iyy}" iyz="${link_back_left_wheel_link_inertial_inertia_0_iyz}" izz="${link_back_left_wheel_link_inertial_inertia_0_izz}" />
+    </inertial>
+    <xacro:if value="${mesh_visuals}">
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="file://${mesh_root}/${mesh_level}/meshes/bl_wheel_link.STL" />
+        </geometry>
+        <material name="link_back_left_wheel_link_material" />
+      </visual>
+    </xacro:if>
+    <xacro:if value="${mesh_collisions}">
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+          <mesh filename="file://${mesh_root}/${mesh_level}/meshes/bl_wheel_link.STL" />
+        </geometry>
+      </collision>
+    </xacro:if>
+    <xacro:if value="${use_cylinders}">
+      <xacro:cylinder_geometry radius="${wheel_radius}" length="${wheel_width}" xyz="${link_back_left_wheel_link_cylinder_xyz}" rpy="${link_back_left_wheel_link_cylinder_rpy}" material="link_back_left_wheel_link_material" />
+    </xacro:if>
+  </link>
+  <joint name="front_right_wheel_joint" type="continuous">
+    <origin xyz="${joint_front_right_wheel_joint_origin_0_xyz}" rpy="${joint_front_right_wheel_joint_origin_0_rpy}" />
+    <parent link="front_right_steering_link" />
+    <child link="front_right_wheel_link" />
+    <axis xyz="${joint_front_right_wheel_joint_axis_0_xyz}" />
+  </joint>
+  <joint name="back_right_wheel_joint" type="continuous">
+    <origin xyz="${joint_back_right_wheel_joint_origin_0_xyz}" rpy="${joint_back_right_wheel_joint_origin_0_rpy}" />
+    <parent link="back_right_steering_link" />
+    <child link="back_right_wheel_link" />
+    <axis xyz="${joint_back_right_wheel_joint_axis_0_xyz}" />
+  </joint>
+  <joint name="front_left_wheel_joint" type="continuous">
+    <origin xyz="${joint_front_left_wheel_joint_origin_0_xyz}" rpy="${joint_front_left_wheel_joint_origin_0_rpy}" />
+    <parent link="front_left_steering_link" />
+    <child link="front_left_wheel_link" />
+    <axis xyz="${joint_front_left_wheel_joint_axis_0_xyz}" />
+  </joint>
+  <joint name="back_left_wheel_joint" type="continuous">
+    <origin xyz="${joint_back_left_wheel_joint_origin_0_xyz}" rpy="${joint_back_left_wheel_joint_origin_0_rpy}" />
+    <parent link="back_left_steering_link" />
+    <child link="back_left_wheel_link" />
+    <axis xyz="${joint_back_left_wheel_joint_axis_0_xyz}" />
+  </joint>
+</robot>
