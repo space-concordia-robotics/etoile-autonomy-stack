@@ -292,7 +292,7 @@
   <xacro:property name="joint_front_right_steering_joint_limit_0_lower" value="-1.57" />
   <xacro:property name="joint_front_right_steering_joint_limit_0_upper" value="1.57" />
   <xacro:property name="joint_front_right_steering_joint_limit_0_effort" value="100" />
-  <xacro:property name="joint_front_right_steering_joint_limit_0_velocity" value="1" />
+  <xacro:property name="joint_front_right_steering_joint_limit_0_velocity" value="0.942477796077" />
   <!-- Joint: front_right_wheel_joint -->
   <xacro:property name="joint_front_right_wheel_joint_origin_0_xyz" value="0.000212360752061935 -0.0574662142422728 -0.201583720606049" />
   <xacro:property name="joint_front_right_wheel_joint_origin_0_rpy" value="0 0 0" />
@@ -304,7 +304,7 @@
   <xacro:property name="joint_back_right_steering_joint_limit_0_lower" value="-1.57" />
   <xacro:property name="joint_back_right_steering_joint_limit_0_upper" value="1.57" />
   <xacro:property name="joint_back_right_steering_joint_limit_0_effort" value="100" />
-  <xacro:property name="joint_back_right_steering_joint_limit_0_velocity" value="1" />
+  <xacro:property name="joint_back_right_steering_joint_limit_0_velocity" value="0.942477796077" />
   <!-- Joint: back_right_wheel_joint -->
   <xacro:property name="joint_back_right_wheel_joint_origin_0_xyz" value="-0.00021041711699632 -0.0574662142420289 -0.201522792567001" />
   <xacro:property name="joint_back_right_wheel_joint_origin_0_rpy" value="0 0 0" />
@@ -316,7 +316,7 @@
   <xacro:property name="joint_front_left_steering_joint_limit_0_lower" value="-1.57" />
   <xacro:property name="joint_front_left_steering_joint_limit_0_upper" value="1.57" />
   <xacro:property name="joint_front_left_steering_joint_limit_0_effort" value="100" />
-  <xacro:property name="joint_front_left_steering_joint_limit_0_velocity" value="1" />
+  <xacro:property name="joint_front_left_steering_joint_limit_0_velocity" value="0.942477796077" />
   <!-- Joint: front_left_wheel_joint -->
   <xacro:property name="joint_front_left_wheel_joint_origin_0_xyz" value="0.000210417116996542 0.0574662142421208 -0.201522792567001" />
   <xacro:property name="joint_front_left_wheel_joint_origin_0_rpy" value="0 0 0" />
@@ -328,7 +328,7 @@
   <xacro:property name="joint_back_left_steering_joint_limit_0_lower" value="-1.57" />
   <xacro:property name="joint_back_left_steering_joint_limit_0_upper" value="1.57" />
   <xacro:property name="joint_back_left_steering_joint_limit_0_effort" value="100" />
-  <xacro:property name="joint_back_left_steering_joint_limit_0_velocity" value="1" />
+  <xacro:property name="joint_back_left_steering_joint_limit_0_velocity" value="0.942477796077" />
   <!-- Joint: back_left_wheel_joint -->
   <xacro:property name="joint_back_left_wheel_joint_origin_0_xyz" value="-0.000212360752061991 0.0574662142421849 -0.201583720606049" />
   <xacro:property name="joint_back_left_wheel_joint_origin_0_rpy" value="0 0 0" />

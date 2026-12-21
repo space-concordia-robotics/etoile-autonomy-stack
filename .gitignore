@@ -40,3 +40,6 @@ qtcreator-*
 *.db3
 *.mcap
 .gazebo/
+
+# Meshes
+*.STL
