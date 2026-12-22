@@ -55,8 +55,9 @@ hardware:
     can_path: can0
     rpm_multiplier: 1
     command_interface: velocity
-    command_min: -15
-    command_max: 15
+    # 160 rpm at the wheel after the 64:1 gearbox, in rad/s.
+    command_min: -16.7551608191
+    command_max: 16.7551608191
     state_interfaces:
     - position
     - velocity

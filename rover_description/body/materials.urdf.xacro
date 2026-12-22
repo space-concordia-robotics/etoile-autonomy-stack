@@ -3,6 +3,9 @@
   <material name="link_base_link_material">
     <color rgba="${link_base_link_color}" />
   </material>
+  <material name="front_marker_material">
+    <color rgba="1.0 0.85 0.05 1" />
+  </material>
   <material name="link_shoulder_yaw_link_material">
     <color rgba="${link_shoulder_yaw_link_color}" />
   </material>
