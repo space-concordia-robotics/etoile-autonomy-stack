@@ -1,0 +1,67 @@
+name: route_hill
+world_file: route_hill.sdf
+frame: SW corner of the MDRS crop at origin, x east, y north, z up
+extent_m:
+- 180.0
+- 180.0
+heightmap:
+  file: heightmap.png
+  size_px: 257
+  extent_m: 180.0
+  spacing_m: 0.703125
+  relief_m: 32.444372326135635
+  min_elevation_m: 1366.5986366271973
+  max_elevation_m: 1399.043008953333
+source:
+  elevation: /home/mach/projects/autonomy-nav2/src/mdrs_terrain_maps/maps/mdrs_sqmi_fused/elevation.tif
+  map_size_m: 1700
+  crop_sw_m:
+  - 1005
+  - 243
+  crop_size_m: 180
+spawn:
+  x: 119.5
+  y: 4.5
+  z: 1.072250397255982
+  yaw: 1.9133179033950265
+  clearance_radius_m: 1.2
+goals:
+  hill_post:
+    x: 68.203125
+    y: 148.359375
+    z: 33.04437232613564
+    pass_distance_m: 1.0
+  hidden_post:
+    x: 51.5
+    y: 159.5
+    z: 31.79543034406165
+    pass_distance_m: 1.0
+line_of_sight:
+  spawn_to_hill_post_blocked: true
+  spawn_to_hidden_post_blocked: true
+spawn_terrain_z_m: 0.47135446392169966
+approaches:
+- heading_deg: 0.0
+  max_slope_deg: 9.29
+  blocked: false
+- heading_deg: 45.0
+  max_slope_deg: 26.88
+  blocked: true
+- heading_deg: 90.0
+  max_slope_deg: 20.5
+  blocked: true
+- heading_deg: 135.0
+  max_slope_deg: 18.11
+  blocked: true
+- heading_deg: 180.0
+  max_slope_deg: 73.76
+  blocked: true
+- heading_deg: 225.0
+  max_slope_deg: 28.93
+  blocked: true
+- heading_deg: 270.0
+  max_slope_deg: 29.25
+  blocked: true
+- heading_deg: 315.0
+  max_slope_deg: 7.95
+  blocked: false

@@ -1,0 +1,772 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <world name="flat_pad">
+    <physics name="1ms" type="ignored">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+    <!-- Custom worlds must list the default systems; the ros_gz_sim spawner
+         needs UserCommands. -->
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+
+    <gravity>0 0 -9.8</gravity>
+    <scene>
+      <ambient>0.6 0.6 0.6 1</ambient>
+      <background>0.75 0.62 0.52 1</background>
+      <shadows>true</shadows>
+    </scene>
+
+    <light type="directional" name="sun">
+      <cast_shadows>true</cast_shadows>
+      <pose>10.0 10.0 200 0 0 0</pose>
+      <diffuse>0.9 0.85 0.8 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <direction>-0.4 0.3 -0.85</direction>
+    </light>
+    <model name="ground">
+      <static>true</static>
+      <pose>10.0 10.0 0 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>20.0 20.0</size>
+            </plane>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>20.0 20.0</size>
+            </plane>
+          </geometry>
+          <material>
+            <ambient>0.55 0.42 0.3 1</ambient>
+            <diffuse>0.55 0.42 0.3 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="grid_x_0">
+      <static>true</static>
+      <pose>0.0 10.0 0.002 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.02 20.0 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.25 0.22 0.18 1</ambient>
+            <diffuse>0.25 0.22 0.18 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="grid_y_0">
+      <static>true</static>
+      <pose>10.0 0.0 0.002 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>20.0 0.02 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.25 0.22 0.18 1</ambient>
+            <diffuse>0.25 0.22 0.18 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="grid_x_1">
+      <static>true</static>
+      <pose>1.0 10.0 0.002 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.02 20.0 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.25 0.22 0.18 1</ambient>
+            <diffuse>0.25 0.22 0.18 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="grid_y_1">
+      <static>true</static>
+      <pose>10.0 1.0 0.002 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>20.0 0.02 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.25 0.22 0.18 1</ambient>
+            <diffuse>0.25 0.22 0.18 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="grid_x_2">
+      <static>true</static>
+      <pose>2.0 10.0 0.002 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.02 20.0 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.25 0.22 0.18 1</ambient>
+            <diffuse>0.25 0.22 0.18 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="grid_y_2">
+      <static>true</static>
+      <pose>10.0 2.0 0.002 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>20.0 0.02 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.25 0.22 0.18 1</ambient>
+            <diffuse>0.25 0.22 0.18 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="grid_x_3">
+      <static>true</static>
+      <pose>3.0 10.0 0.002 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.02 20.0 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.25 0.22 0.18 1</ambient>
+            <diffuse>0.25 0.22 0.18 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="grid_y_3">
+      <static>true</static>
+      <pose>10.0 3.0 0.002 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>20.0 0.02 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.25 0.22 0.18 1</ambient>
+            <diffuse>0.25 0.22 0.18 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="grid_x_4">
+      <static>true</static>
+      <pose>4.0 10.0 0.002 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.02 20.0 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.25 0.22 0.18 1</ambient>
+            <diffuse>0.25 0.22 0.18 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="grid_y_4">
+      <static>true</static>
+      <pose>10.0 4.0 0.002 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>20.0 0.02 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.25 0.22 0.18 1</ambient>
+            <diffuse>0.25 0.22 0.18 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="grid_x_5">
+      <static>true</static>
+      <pose>5.0 10.0 0.002 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.02 20.0 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.25 0.22 0.18 1</ambient>
+            <diffuse>0.25 0.22 0.18 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="grid_y_5">
+      <static>true</static>
+      <pose>10.0 5.0 0.002 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>20.0 0.02 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.25 0.22 0.18 1</ambient>
+            <diffuse>0.25 0.22 0.18 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="grid_x_6">
+      <static>true</static>
+      <pose>6.0 10.0 0.002 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.02 20.0 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.25 0.22 0.18 1</ambient>
+            <diffuse>0.25 0.22 0.18 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="grid_y_6">
+      <static>true</static>
+      <pose>10.0 6.0 0.002 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>20.0 0.02 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.25 0.22 0.18 1</ambient>
+            <diffuse>0.25 0.22 0.18 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="grid_x_7">
+      <static>true</static>
+      <pose>7.0 10.0 0.002 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.02 20.0 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.25 0.22 0.18 1</ambient>
+            <diffuse>0.25 0.22 0.18 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="grid_y_7">
+      <static>true</static>
+      <pose>10.0 7.0 0.002 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>20.0 0.02 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.25 0.22 0.18 1</ambient>
+            <diffuse>0.25 0.22 0.18 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="grid_x_8">
+      <static>true</static>
+      <pose>8.0 10.0 0.002 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.02 20.0 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.25 0.22 0.18 1</ambient>
+            <diffuse>0.25 0.22 0.18 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="grid_y_8">
+      <static>true</static>
+      <pose>10.0 8.0 0.002 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>20.0 0.02 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.25 0.22 0.18 1</ambient>
+            <diffuse>0.25 0.22 0.18 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="grid_x_9">
+      <static>true</static>
+      <pose>9.0 10.0 0.002 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.02 20.0 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.25 0.22 0.18 1</ambient>
+            <diffuse>0.25 0.22 0.18 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="grid_y_9">
+      <static>true</static>
+      <pose>10.0 9.0 0.002 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>20.0 0.02 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.25 0.22 0.18 1</ambient>
+            <diffuse>0.25 0.22 0.18 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="grid_x_10">
+      <static>true</static>
+      <pose>10.0 10.0 0.002 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.02 20.0 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.25 0.22 0.18 1</ambient>
+            <diffuse>0.25 0.22 0.18 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="grid_y_10">
+      <static>true</static>
+      <pose>10.0 10.0 0.002 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>20.0 0.02 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.25 0.22 0.18 1</ambient>
+            <diffuse>0.25 0.22 0.18 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="grid_x_11">
+      <static>true</static>
+      <pose>11.0 10.0 0.002 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.02 20.0 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.25 0.22 0.18 1</ambient>
+            <diffuse>0.25 0.22 0.18 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="grid_y_11">
+      <static>true</static>
+      <pose>10.0 11.0 0.002 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>20.0 0.02 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.25 0.22 0.18 1</ambient>
+            <diffuse>0.25 0.22 0.18 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="grid_x_12">
+      <static>true</static>
+      <pose>12.0 10.0 0.002 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.02 20.0 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.25 0.22 0.18 1</ambient>
+            <diffuse>0.25 0.22 0.18 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="grid_y_12">
+      <static>true</static>
+      <pose>10.0 12.0 0.002 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>20.0 0.02 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.25 0.22 0.18 1</ambient>
+            <diffuse>0.25 0.22 0.18 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="grid_x_13">
+      <static>true</static>
+      <pose>13.0 10.0 0.002 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.02 20.0 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.25 0.22 0.18 1</ambient>
+            <diffuse>0.25 0.22 0.18 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="grid_y_13">
+      <static>true</static>
+      <pose>10.0 13.0 0.002 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>20.0 0.02 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.25 0.22 0.18 1</ambient>
+            <diffuse>0.25 0.22 0.18 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="grid_x_14">
+      <static>true</static>
+      <pose>14.0 10.0 0.002 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.02 20.0 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.25 0.22 0.18 1</ambient>
+            <diffuse>0.25 0.22 0.18 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="grid_y_14">
+      <static>true</static>
+      <pose>10.0 14.0 0.002 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>20.0 0.02 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.25 0.22 0.18 1</ambient>
+            <diffuse>0.25 0.22 0.18 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="grid_x_15">
+      <static>true</static>
+      <pose>15.0 10.0 0.002 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.02 20.0 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.25 0.22 0.18 1</ambient>
+            <diffuse>0.25 0.22 0.18 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="grid_y_15">
+      <static>true</static>
+      <pose>10.0 15.0 0.002 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>20.0 0.02 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.25 0.22 0.18 1</ambient>
+            <diffuse>0.25 0.22 0.18 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="grid_x_16">
+      <static>true</static>
+      <pose>16.0 10.0 0.002 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.02 20.0 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.25 0.22 0.18 1</ambient>
+            <diffuse>0.25 0.22 0.18 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="grid_y_16">
+      <static>true</static>
+      <pose>10.0 16.0 0.002 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>20.0 0.02 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.25 0.22 0.18 1</ambient>
+            <diffuse>0.25 0.22 0.18 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="grid_x_17">
+      <static>true</static>
+      <pose>17.0 10.0 0.002 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.02 20.0 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.25 0.22 0.18 1</ambient>
+            <diffuse>0.25 0.22 0.18 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="grid_y_17">
+      <static>true</static>
+      <pose>10.0 17.0 0.002 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>20.0 0.02 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.25 0.22 0.18 1</ambient>
+            <diffuse>0.25 0.22 0.18 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="grid_x_18">
+      <static>true</static>
+      <pose>18.0 10.0 0.002 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.02 20.0 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.25 0.22 0.18 1</ambient>
+            <diffuse>0.25 0.22 0.18 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="grid_y_18">
+      <static>true</static>
+      <pose>10.0 18.0 0.002 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>20.0 0.02 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.25 0.22 0.18 1</ambient>
+            <diffuse>0.25 0.22 0.18 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="grid_x_19">
+      <static>true</static>
+      <pose>19.0 10.0 0.002 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.02 20.0 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.25 0.22 0.18 1</ambient>
+            <diffuse>0.25 0.22 0.18 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="grid_y_19">
+      <static>true</static>
+      <pose>10.0 19.0 0.002 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>20.0 0.02 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.25 0.22 0.18 1</ambient>
+            <diffuse>0.25 0.22 0.18 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="grid_x_20">
+      <static>true</static>
+      <pose>20.0 10.0 0.002 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.02 20.0 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.25 0.22 0.18 1</ambient>
+            <diffuse>0.25 0.22 0.18 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="grid_y_20">
+      <static>true</static>
+      <pose>10.0 20.0 0.002 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>20.0 0.02 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.25 0.22 0.18 1</ambient>
+            <diffuse>0.25 0.22 0.18 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+  </world>
+</sdf>
