@@ -49,7 +49,7 @@ Leave the lidar still and check that `linear_acceleration.z` is near `9.8` and t
 
 ## Run
 
-Install Livox-SDK2 with `./scripts/install_dependencies.sh`, then build and source the workspace. Power the lidar, connect Ethernet, and launch:
+Install Livox-SDK2 from https://github.com/Livox-SDK/Livox-SDK2, then build and source the workspace. Power the lidar, connect Ethernet, and launch:
 
 ```bash
 ros2 launch sensors mid360s.launch.py
