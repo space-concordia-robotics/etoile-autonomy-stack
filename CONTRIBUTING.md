@@ -4,6 +4,17 @@ Changes land on `main` through a pull request. Keep the change small enough that
 
 The project is licensed under the GNU General Public License v3.0 or later. Contributions are made under that license.
 
+## Setup
+
+Install ROS 2 Jazzy on Ubuntu 24.04. From the repository root:
+
+```bash
+source /opt/ros/jazzy/setup.bash
+rosdep install --from-paths . --ignore-src -r -y --rosdistro jazzy
+```
+
+Build with `colcon build` and source `install/setup.bash`. The root README has the full command list.
+
 ## Branches
 
 Branch from `main` using the commit type as the prefix:
