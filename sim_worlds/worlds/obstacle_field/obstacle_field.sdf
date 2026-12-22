@@ -1,0 +1,698 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <world name="obstacle_field">
+    <physics name="1ms" type="ignored">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+    <!-- Custom worlds must list the default systems; the ros_gz_sim spawner
+         needs UserCommands. -->
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+
+    <gravity>0 0 -9.8</gravity>
+    <scene>
+      <ambient>0.6 0.6 0.6 1</ambient>
+      <background>0.75 0.62 0.52 1</background>
+      <shadows>true</shadows>
+    </scene>
+
+    <light type="directional" name="sun">
+      <cast_shadows>true</cast_shadows>
+      <pose>16.0 16.0 200 0 0 0</pose>
+      <diffuse>0.9 0.85 0.8 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <direction>-0.4 0.3 -0.85</direction>
+    </light>
+        <model name="ground">
+      <static>true</static>
+      <pose>16.0 16.0 0 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>32.0 32.0</size>
+            </plane>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>32.0 32.0</size>
+            </plane>
+          </geometry>
+          <material>
+            <ambient>0.5 0.4 0.3 1</ambient>
+            <diffuse>0.5 0.4 0.3 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="wall_south">
+      <static>true</static>
+      <pose>16.0 0.15 0.6 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>32.0 0.3 1.2</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>32.0 0.3 1.2</size></box></geometry>
+          <material>
+            <ambient>0.28 0.28 0.3 1</ambient>
+            <diffuse>0.28 0.28 0.3 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="wall_north">
+      <static>true</static>
+      <pose>16.0 31.85 0.6 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>32.0 0.3 1.2</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>32.0 0.3 1.2</size></box></geometry>
+          <material>
+            <ambient>0.28 0.28 0.3 1</ambient>
+            <diffuse>0.28 0.28 0.3 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="wall_west">
+      <static>true</static>
+      <pose>0.15 16.0 0.6 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.3 32.0 1.2</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.3 32.0 1.2</size></box></geometry>
+          <material>
+            <ambient>0.28 0.28 0.3 1</ambient>
+            <diffuse>0.28 0.28 0.3 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="wall_east">
+      <static>true</static>
+      <pose>31.85 16.0 0.6 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.3 32.0 1.2</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.3 32.0 1.2</size></box></geometry>
+          <material>
+            <ambient>0.28 0.28 0.3 1</ambient>
+            <diffuse>0.28 0.28 0.3 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="barrier_start">
+      <static>true</static>
+      <pose>9.0 4.15 0.6 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.3 7.7 1.2</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.3 7.7 1.2</size></box></geometry>
+          <material>
+            <ambient>0.55 0.22 0.16 1</ambient>
+            <diffuse>0.55 0.22 0.16 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="corridor_south">
+      <static>true</static>
+      <pose>14.5 10.2 0.6 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>11.0 0.3 1.2</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>11.0 0.3 1.2</size></box></geometry>
+          <material>
+            <ambient>0.42 0.28 0.2 1</ambient>
+            <diffuse>0.42 0.28 0.2 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="corridor_north">
+      <static>true</static>
+      <pose>14.5 13.8 0.6 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>11.0 0.3 1.2</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>11.0 0.3 1.2</size></box></geometry>
+          <material>
+            <ambient>0.42 0.28 0.2 1</ambient>
+            <diffuse>0.42 0.28 0.2 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="corridor_block">
+      <static>true</static>
+      <pose>14.5 12.0 0.55 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><cylinder><radius>0.35</radius><length>1.1</length></cylinder></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><cylinder><radius>0.35</radius><length>1.1</length></cylinder></geometry>
+          <material>
+            <ambient>0.2 0.35 0.55 1</ambient>
+            <diffuse>0.2 0.35 0.55 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="barrier_mid">
+      <static>true</static>
+      <pose>20.0 20.95 0.6 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.3 21.5 1.2</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.3 21.5 1.2</size></box></geometry>
+          <material>
+            <ambient>0.55 0.22 0.16 1</ambient>
+            <diffuse>0.55 0.22 0.16 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="dead_end_west">
+      <static>true</static>
+      <pose>27.6 5.0 0.6 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.3 4.4 1.2</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.3 4.4 1.2</size></box></geometry>
+          <material>
+            <ambient>0.3 0.3 0.32 1</ambient>
+            <diffuse>0.3 0.3 0.32 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="dead_end_east">
+      <static>true</static>
+      <pose>30.4 5.0 0.6 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.3 4.4 1.2</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.3 4.4 1.2</size></box></geometry>
+          <material>
+            <ambient>0.3 0.3 0.32 1</ambient>
+            <diffuse>0.3 0.3 0.32 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="dead_end_back">
+      <static>true</static>
+      <pose>29.0 2.7 0.6 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>3.1 0.3 1.2</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>3.1 0.3 1.2</size></box></geometry>
+          <material>
+            <ambient>0.3 0.3 0.32 1</ambient>
+            <diffuse>0.3 0.3 0.32 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="goal_block">
+      <static>true</static>
+      <pose>25.0 30.6 0.55 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>1.1 1.1 1.1</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>1.1 1.1 1.1</size></box></geometry>
+          <material>
+            <ambient>0.5 0.25 0.18 1</ambient>
+            <diffuse>0.5 0.25 0.18 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="goal_post">
+      <static>true</static>
+      <pose>28.0 28.0 0.7 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><cylinder><radius>0.12</radius><length>1.4</length></cylinder></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><cylinder><radius>0.12</radius><length>1.4</length></cylinder></geometry>
+          <material>
+            <ambient>0.15 0.7 0.25 1</ambient>
+            <diffuse>0.15 0.7 0.25 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="maze_west">
+      <static>true</static>
+      <pose>22.150 19.875 0.600 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.300 23.350 1.200</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.300 23.350 1.200</size></box></geometry>
+          <material>
+            <ambient>0.35 0.33 0.30 1</ambient>
+            <diffuse>0.35 0.33 0.30 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="maze_mid_a">
+      <static>true</static>
+      <pose>26.500 8.600 0.600 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.300 0.800 1.200</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.300 0.800 1.200</size></box></geometry>
+          <material>
+            <ambient>0.35 0.33 0.30 1</ambient>
+            <diffuse>0.35 0.33 0.30 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="maze_mid_b1">
+      <static>true</static>
+      <pose>26.500 13.000 0.600 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.300 1.600 1.200</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.300 1.600 1.200</size></box></geometry>
+          <material>
+            <ambient>0.35 0.33 0.30 1</ambient>
+            <diffuse>0.35 0.33 0.30 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="maze_mid_b2">
+      <static>true</static>
+      <pose>26.500 17.750 0.600 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.300 1.500 1.200</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.300 1.500 1.200</size></box></geometry>
+          <material>
+            <ambient>0.35 0.33 0.30 1</ambient>
+            <diffuse>0.35 0.33 0.30 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="maze_mid_c">
+      <static>true</static>
+      <pose>26.500 22.600 0.600 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.300 1.800 1.200</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.300 1.800 1.200</size></box></geometry>
+          <material>
+            <ambient>0.35 0.33 0.30 1</ambient>
+            <diffuse>0.35 0.33 0.30 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="maze_mid_d">
+      <static>true</static>
+      <pose>26.500 29.125 0.600 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.300 4.850 1.200</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.300 4.850 1.200</size></box></geometry>
+          <material>
+            <ambient>0.35 0.33 0.30 1</ambient>
+            <diffuse>0.35 0.33 0.30 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="maze_row0_a">
+      <static>true</static>
+      <pose>22.450 8.200 0.600 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.300 0.300 1.200</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.300 0.300 1.200</size></box></geometry>
+          <material>
+            <ambient>0.35 0.33 0.30 1</ambient>
+            <diffuse>0.35 0.33 0.30 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="maze_row0_b">
+      <static>true</static>
+      <pose>28.750 8.200 0.600 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>5.900 0.300 1.200</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>5.900 0.300 1.200</size></box></geometry>
+          <material>
+            <ambient>0.35 0.33 0.30 1</ambient>
+            <diffuse>0.35 0.33 0.30 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="maze_row1_a">
+      <static>true</static>
+      <pose>24.850 13.000 0.600 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>5.100 0.300 1.200</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>5.100 0.300 1.200</size></box></geometry>
+          <material>
+            <ambient>0.35 0.33 0.30 1</ambient>
+            <diffuse>0.35 0.33 0.30 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="maze_row1_b">
+      <static>true</static>
+      <pose>31.150 13.000 0.600 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>1.100 0.300 1.200</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>1.100 0.300 1.200</size></box></geometry>
+          <material>
+            <ambient>0.35 0.33 0.30 1</ambient>
+            <diffuse>0.35 0.33 0.30 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="maze_row2_a">
+      <static>true</static>
+      <pose>24.850 17.800 0.600 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>5.100 0.300 1.200</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>5.100 0.300 1.200</size></box></geometry>
+          <material>
+            <ambient>0.35 0.33 0.30 1</ambient>
+            <diffuse>0.35 0.33 0.30 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="maze_row2_b">
+      <static>true</static>
+      <pose>31.150 17.800 0.600 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>1.100 0.300 1.200</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>1.100 0.300 1.200</size></box></geometry>
+          <material>
+            <ambient>0.35 0.33 0.30 1</ambient>
+            <diffuse>0.35 0.33 0.30 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="maze_row3_a">
+      <static>true</static>
+      <pose>28.750 22.600 0.600 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>5.900 0.300 1.200</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>5.900 0.300 1.200</size></box></geometry>
+          <material>
+            <ambient>0.35 0.33 0.30 1</ambient>
+            <diffuse>0.35 0.33 0.30 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="maze_row4_a">
+      <static>true</static>
+      <pose>22.450 27.400 0.600 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.300 0.300 1.200</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.300 0.300 1.200</size></box></geometry>
+          <material>
+            <ambient>0.35 0.33 0.30 1</ambient>
+            <diffuse>0.35 0.33 0.30 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="maze_row4_c">
+      <static>true</static>
+      <pose>26.600 27.400 0.600 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>1.600 0.300 1.200</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>1.600 0.300 1.200</size></box></geometry>
+          <material>
+            <ambient>0.35 0.33 0.30 1</ambient>
+            <diffuse>0.35 0.33 0.30 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="maze_row4_b">
+      <static>true</static>
+      <pose>31.150 27.400 0.600 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>1.100 0.300 1.200</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>1.100 0.300 1.200</size></box></geometry>
+          <material>
+            <ambient>0.35 0.33 0.30 1</ambient>
+            <diffuse>0.35 0.33 0.30 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="maze_obs_i">
+      <static>true</static>
+      <pose>24.200 11.000 0.550 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><cylinder><radius>0.400</radius><length>1.100</length></cylinder></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><cylinder><radius>0.400</radius><length>1.100</length></cylinder></geometry>
+          <material>
+            <ambient>0.18 0.38 0.62 1</ambient>
+            <diffuse>0.18 0.38 0.62 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="maze_obs_j">
+      <static>true</static>
+      <pose>29.200 10.400 0.500 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.900 0.900 1.000</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.900 0.900 1.000</size></box></geometry>
+          <material>
+            <ambient>0.62 0.28 0.16 1</ambient>
+            <diffuse>0.62 0.28 0.16 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="maze_obs_h">
+      <static>true</static>
+      <pose>29.000 15.400 0.550 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><cylinder><radius>0.380</radius><length>1.100</length></cylinder></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><cylinder><radius>0.380</radius><length>1.100</length></cylinder></geometry>
+          <material>
+            <ambient>0.18 0.38 0.62 1</ambient>
+            <diffuse>0.18 0.38 0.62 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="maze_obs_g">
+      <static>true</static>
+      <pose>23.400 15.500 0.500 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.800 1.200 1.000</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.800 1.200 1.000</size></box></geometry>
+          <material>
+            <ambient>0.62 0.28 0.16 1</ambient>
+            <diffuse>0.62 0.28 0.16 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="maze_obs_f">
+      <static>true</static>
+      <pose>29.400 20.200 0.500 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>1.000 0.800 1.000</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>1.000 0.800 1.000</size></box></geometry>
+          <material>
+            <ambient>0.62 0.28 0.16 1</ambient>
+            <diffuse>0.62 0.28 0.16 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="maze_obs_e">
+      <static>true</static>
+      <pose>24.100 20.000 0.550 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><cylinder><radius>0.360</radius><length>1.100</length></cylinder></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><cylinder><radius>0.360</radius><length>1.100</length></cylinder></geometry>
+          <material>
+            <ambient>0.18 0.38 0.62 1</ambient>
+            <diffuse>0.18 0.38 0.62 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="maze_obs_c">
+      <static>true</static>
+      <pose>23.400 26.800 0.550 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><cylinder><radius>0.400</radius><length>1.100</length></cylinder></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><cylinder><radius>0.400</radius><length>1.100</length></cylinder></geometry>
+          <material>
+            <ambient>0.18 0.38 0.62 1</ambient>
+            <diffuse>0.18 0.38 0.62 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="maze_obs_d">
+      <static>true</static>
+      <pose>29.300 24.800 0.500 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.900 1.100 1.000</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.900 1.100 1.000</size></box></geometry>
+          <material>
+            <ambient>0.62 0.28 0.16 1</ambient>
+            <diffuse>0.62 0.28 0.16 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="maze_obs_a">
+      <static>true</static>
+      <pose>23.800 30.300 0.500 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>1.000 0.800 1.000</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>1.000 0.800 1.000</size></box></geometry>
+          <material>
+            <ambient>0.62 0.28 0.16 1</ambient>
+            <diffuse>0.62 0.28 0.16 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="maze_obs_b">
+      <static>true</static>
+      <pose>29.400 29.600 0.550 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><cylinder><radius>0.320</radius><length>1.100</length></cylinder></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><cylinder><radius>0.320</radius><length>1.100</length></cylinder></geometry>
+          <material>
+            <ambient>0.18 0.38 0.62 1</ambient>
+            <diffuse>0.18 0.38 0.62 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+  </world>
+</sdf>

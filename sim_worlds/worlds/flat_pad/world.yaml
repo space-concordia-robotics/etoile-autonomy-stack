@@ -1,0 +1,16 @@
+name: flat_pad
+world_file: flat_pad.sdf
+frame: SW corner at origin, x east, y north, z up
+extent_m:
+- 20.0
+- 20.0
+spawn:
+  x: 2.0
+  y: 10.0
+  z: 0.4
+  yaw: 0.0
+goals:
+  east_edge:
+    x: 18.0
+    y: 10.0
+    pass_distance_m: 0.5

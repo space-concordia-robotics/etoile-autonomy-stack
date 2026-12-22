@@ -1,0 +1,490 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <world name="terrain_chassis">
+    <physics name="1ms" type="ignored">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+    <!-- Custom worlds must list the default systems; the ros_gz_sim spawner
+         needs UserCommands. -->
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+
+    <gravity>0 0 -9.8</gravity>
+    <scene>
+      <ambient>0.6 0.6 0.6 1</ambient>
+      <background>0.75 0.62 0.52 1</background>
+      <shadows>true</shadows>
+    </scene>
+
+    <light type="directional" name="sun">
+      <cast_shadows>true</cast_shadows>
+      <pose>20.0 18.0 200 0 0 0</pose>
+      <diffuse>0.9 0.85 0.8 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <direction>-0.4 0.3 -0.85</direction>
+    </light>
+    <model name="ground">
+      <static>true</static>
+      <pose>20.0 18.0 0 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>40.0 36.0</size>
+            </plane>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>40.0 36.0</size>
+            </plane>
+          </geometry>
+          <material>
+            <ambient>0.55 0.42 0.3 1</ambient>
+            <diffuse>0.55 0.42 0.3 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="ramp_5deg">
+      <static>true</static>
+      <pose>10.993813438840096 6.0 0.1816955463574698 0.0 -0.08726646259971647 0.0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>6.0 4.0 0.12</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>6.0 4.0 0.12</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.2 0.62 0.28 1</ambient>
+            <diffuse>0.2 0.62 0.28 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="ramp_5deg_landing">
+      <static>true</static>
+      <pose>14.977168188550472 6.0 0.45293445648594904 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>2.0 4.0 0.1</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>2.0 4.0 0.1</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.2 0.62 0.28 1</ambient>
+            <diffuse>0.2 0.62 0.28 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="ramp_10deg">
+      <static>true</static>
+      <pose>10.96484214969664 13.0 0.44185606782005854 0.0 -0.17453292519943295 0.0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>6.0 4.0 0.12</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>6.0 4.0 0.12</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.18 0.42 0.78 1</ambient>
+            <diffuse>0.18 0.42 0.78 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="ramp_10deg_landing">
+      <static>true</static>
+      <pose>14.908846518073247 13.0 0.971889066001582 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>2.0 4.0 0.1</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>2.0 4.0 0.1</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.18 0.42 0.78 1</ambient>
+            <diffuse>0.18 0.42 0.78 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="ramp_15deg">
+      <static>true</static>
+      <pose>10.913306621573357 20.0 0.6985015857302181 0.0 -0.2617993877991494 0.0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>6.0 4.0 0.12</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>6.0 4.0 0.12</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.9 0.55 0.12 1</ambient>
+            <diffuse>0.9 0.55 0.12 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="ramp_15deg_landing">
+      <static>true</static>
+      <pose>14.79555495773441 20.0 1.4829142706151244 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>2.0 4.0 0.1</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>2.0 4.0 0.1</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.9 0.55 0.12 1</ambient>
+            <diffuse>0.9 0.55 0.12 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="ramp_20deg">
+      <static>true</static>
+      <pose>10.839599070957266 27.0 0.9496788727298516 0.0 -0.3490658503988659 0.0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>6.0 4.0 0.12</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>6.0 4.0 0.12</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.78 0.18 0.16 1</ambient>
+            <diffuse>0.78 0.18 0.16 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="ramp_20deg_landing">
+      <static>true</static>
+      <pose>14.638155724715451 27.0 1.9821208599540123 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>2.0 4.0 0.1</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>2.0 4.0 0.1</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.78 0.18 0.16 1</ambient>
+            <diffuse>0.78 0.18 0.16 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="step_10cm">
+      <static>true</static>
+      <pose>8.0 33.0 0.05 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>1.2 4.0 0.1</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>1.2 4.0 0.1</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.4 0.4 0.42 1</ambient>
+            <diffuse>0.4 0.4 0.42 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="rock_15cm">
+      <static>true</static>
+      <pose>12.0 33.0 0.075 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <sphere>
+              <radius>0.075</radius>
+            </sphere>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <sphere>
+              <radius>0.075</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.35 0.32 0.3 1</ambient>
+            <diffuse>0.35 0.32 0.3 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="washboard_0">
+      <static>true</static>
+      <pose>16.0 33.0 0.02 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.12 4.0 0.04</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.12 4.0 0.04</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.45 0.36 0.24 1</ambient>
+            <diffuse>0.45 0.36 0.24 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="washboard_1">
+      <static>true</static>
+      <pose>16.3 33.0 0.02 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.12 4.0 0.04</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.12 4.0 0.04</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.45 0.36 0.24 1</ambient>
+            <diffuse>0.45 0.36 0.24 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="washboard_2">
+      <static>true</static>
+      <pose>16.6 33.0 0.02 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.12 4.0 0.04</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.12 4.0 0.04</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.45 0.36 0.24 1</ambient>
+            <diffuse>0.45 0.36 0.24 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="washboard_3">
+      <static>true</static>
+      <pose>16.9 33.0 0.02 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.12 4.0 0.04</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.12 4.0 0.04</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.45 0.36 0.24 1</ambient>
+            <diffuse>0.45 0.36 0.24 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="washboard_4">
+      <static>true</static>
+      <pose>17.2 33.0 0.02 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.12 4.0 0.04</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.12 4.0 0.04</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.45 0.36 0.24 1</ambient>
+            <diffuse>0.45 0.36 0.24 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="washboard_5">
+      <static>true</static>
+      <pose>17.5 33.0 0.02 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.12 4.0 0.04</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.12 4.0 0.04</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.45 0.36 0.24 1</ambient>
+            <diffuse>0.45 0.36 0.24 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="washboard_6">
+      <static>true</static>
+      <pose>17.8 33.0 0.02 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.12 4.0 0.04</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.12 4.0 0.04</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.45 0.36 0.24 1</ambient>
+            <diffuse>0.45 0.36 0.24 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="washboard_7">
+      <static>true</static>
+      <pose>18.1 33.0 0.02 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.12 4.0 0.04</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.12 4.0 0.04</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.45 0.36 0.24 1</ambient>
+            <diffuse>0.45 0.36 0.24 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+  </world>
+</sdf>

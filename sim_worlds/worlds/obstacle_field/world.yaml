@@ -1,0 +1,416 @@
+name: obstacle_field
+world_file: obstacle_field.sdf
+frame: SW corner at origin, x east, y north, z up
+extent_m:
+- 32.0
+- 32.0
+spawn:
+  x: 3.0
+  y: 4.0
+  z: 0.4
+  yaw: 0.0
+lidar_course:
+  direct_path_blocked: true
+  corridor_width_m: 3.6
+  gap_width_m: 3.0
+  wall_height_m: 1.2
+  requires_lidar: true
+  maze_cells: 10
+  maze_obstacles: 10
+  maze_openings_m: 3.2
+obstacles:
+- name: wall_south
+  type: box
+  pose:
+    x: 16.0
+    y: 0.15
+    z: 0.6
+  size_m:
+  - 32.0
+  - 0.3
+  - 1.2
+- name: wall_north
+  type: box
+  pose:
+    x: 16.0
+    y: 31.85
+    z: 0.6
+  size_m:
+  - 32.0
+  - 0.3
+  - 1.2
+- name: wall_west
+  type: box
+  pose:
+    x: 0.15
+    y: 16.0
+    z: 0.6
+  size_m:
+  - 0.3
+  - 32.0
+  - 1.2
+- name: wall_east
+  type: box
+  pose:
+    x: 31.85
+    y: 16.0
+    z: 0.6
+  size_m:
+  - 0.3
+  - 32.0
+  - 1.2
+- name: barrier_start
+  type: box
+  pose:
+    x: 9.0
+    y: 4.15
+    z: 0.6
+  size_m:
+  - 0.3
+  - 7.7
+  - 1.2
+- name: corridor_south
+  type: box
+  pose:
+    x: 14.5
+    y: 10.2
+    z: 0.6
+  size_m:
+  - 11.0
+  - 0.3
+  - 1.2
+- name: corridor_north
+  type: box
+  pose:
+    x: 14.5
+    y: 13.8
+    z: 0.6
+  size_m:
+  - 11.0
+  - 0.3
+  - 1.2
+- name: corridor_block
+  type: cylinder
+  pose:
+    x: 14.5
+    y: 12.0
+    z: 0.55
+  radius_m: 0.35
+  length_m: 1.1
+- name: barrier_mid
+  type: box
+  pose:
+    x: 20.0
+    y: 20.95
+    z: 0.6
+  size_m:
+  - 0.3
+  - 21.5
+  - 1.2
+- name: dead_end_west
+  type: box
+  pose:
+    x: 27.6
+    y: 5.0
+    z: 0.6
+  size_m:
+  - 0.3
+  - 4.4
+  - 1.2
+- name: dead_end_east
+  type: box
+  pose:
+    x: 30.4
+    y: 5.0
+    z: 0.6
+  size_m:
+  - 0.3
+  - 4.4
+  - 1.2
+- name: dead_end_back
+  type: box
+  pose:
+    x: 29.0
+    y: 2.7
+    z: 0.6
+  size_m:
+  - 3.1
+  - 0.3
+  - 1.2
+- name: goal_block
+  type: box
+  pose:
+    x: 25.0
+    y: 30.6
+    z: 0.55
+  size_m:
+  - 1.1
+  - 1.1
+  - 1.1
+- name: goal_post
+  type: cylinder
+  pose:
+    x: 28.0
+    y: 28.0
+    z: 0.7
+  radius_m: 0.12
+  length_m: 1.4
+- name: maze_west
+  type: box
+  pose:
+    x: 22.15
+    y: 19.875
+    z: 0.6
+  size_m:
+  - 0.3
+  - 23.35
+  - 1.2
+- name: maze_mid_a
+  type: box
+  pose:
+    x: 26.5
+    y: 8.6
+    z: 0.6
+  size_m:
+  - 0.3
+  - 0.8
+  - 1.2
+- name: maze_mid_b1
+  type: box
+  pose:
+    x: 26.5
+    y: 13.0
+    z: 0.6
+  size_m:
+  - 0.3
+  - 1.6
+  - 1.2
+- name: maze_mid_b2
+  type: box
+  pose:
+    x: 26.5
+    y: 17.75
+    z: 0.6
+  size_m:
+  - 0.3
+  - 1.5
+  - 1.2
+- name: maze_mid_c
+  type: box
+  pose:
+    x: 26.5
+    y: 22.6
+    z: 0.6
+  size_m:
+  - 0.3
+  - 1.8
+  - 1.2
+- name: maze_mid_d
+  type: box
+  pose:
+    x: 26.5
+    y: 29.125
+    z: 0.6
+  size_m:
+  - 0.3
+  - 4.85
+  - 1.2
+- name: maze_row0_a
+  type: box
+  pose:
+    x: 22.45
+    y: 8.2
+    z: 0.6
+  size_m:
+  - 0.3
+  - 0.3
+  - 1.2
+- name: maze_row0_b
+  type: box
+  pose:
+    x: 28.75
+    y: 8.2
+    z: 0.6
+  size_m:
+  - 5.9
+  - 0.3
+  - 1.2
+- name: maze_row1_a
+  type: box
+  pose:
+    x: 24.85
+    y: 13.0
+    z: 0.6
+  size_m:
+  - 5.1
+  - 0.3
+  - 1.2
+- name: maze_row1_b
+  type: box
+  pose:
+    x: 31.15
+    y: 13.0
+    z: 0.6
+  size_m:
+  - 1.1
+  - 0.3
+  - 1.2
+- name: maze_row2_a
+  type: box
+  pose:
+    x: 24.85
+    y: 17.8
+    z: 0.6
+  size_m:
+  - 5.1
+  - 0.3
+  - 1.2
+- name: maze_row2_b
+  type: box
+  pose:
+    x: 31.15
+    y: 17.8
+    z: 0.6
+  size_m:
+  - 1.1
+  - 0.3
+  - 1.2
+- name: maze_row3_a
+  type: box
+  pose:
+    x: 28.75
+    y: 22.6
+    z: 0.6
+  size_m:
+  - 5.9
+  - 0.3
+  - 1.2
+- name: maze_row4_a
+  type: box
+  pose:
+    x: 22.45
+    y: 27.4
+    z: 0.6
+  size_m:
+  - 0.3
+  - 0.3
+  - 1.2
+- name: maze_row4_c
+  type: box
+  pose:
+    x: 26.6
+    y: 27.4
+    z: 0.6
+  size_m:
+  - 1.6
+  - 0.3
+  - 1.2
+- name: maze_row4_b
+  type: box
+  pose:
+    x: 31.15
+    y: 27.4
+    z: 0.6
+  size_m:
+  - 1.1
+  - 0.3
+  - 1.2
+- name: maze_obs_i
+  type: cylinder
+  pose:
+    x: 24.2
+    y: 11.0
+    z: 0.55
+  radius_m: 0.4
+  length_m: 1.1
+- name: maze_obs_j
+  type: box
+  pose:
+    x: 29.2
+    y: 10.4
+    z: 0.5
+  size_m:
+  - 0.9
+  - 0.9
+  - 1.0
+- name: maze_obs_h
+  type: cylinder
+  pose:
+    x: 29.0
+    y: 15.4
+    z: 0.55
+  radius_m: 0.38
+  length_m: 1.1
+- name: maze_obs_g
+  type: box
+  pose:
+    x: 23.4
+    y: 15.5
+    z: 0.5
+  size_m:
+  - 0.8
+  - 1.2
+  - 1.0
+- name: maze_obs_f
+  type: box
+  pose:
+    x: 29.4
+    y: 20.2
+    z: 0.5
+  size_m:
+  - 1.0
+  - 0.8
+  - 1.0
+- name: maze_obs_e
+  type: cylinder
+  pose:
+    x: 24.1
+    y: 20.0
+    z: 0.55
+  radius_m: 0.36
+  length_m: 1.1
+- name: maze_obs_c
+  type: cylinder
+  pose:
+    x: 23.4
+    y: 26.8
+    z: 0.55
+  radius_m: 0.4
+  length_m: 1.1
+- name: maze_obs_d
+  type: box
+  pose:
+    x: 29.3
+    y: 24.8
+    z: 0.5
+  size_m:
+  - 0.9
+  - 1.1
+  - 1.0
+- name: maze_obs_a
+  type: box
+  pose:
+    x: 23.8
+    y: 30.3
+    z: 0.5
+  size_m:
+  - 1.0
+  - 0.8
+  - 1.0
+- name: maze_obs_b
+  type: cylinder
+  pose:
+    x: 29.4
+    y: 29.6
+    z: 0.55
+  radius_m: 0.32
+  length_m: 1.1
+goals:
+  course_end:
+    x: 28.0
+    y: 28.0
+    pass_distance_m: 1.0
+  maze_entry:
+    x: 24.2
+    y: 7.2
+    pass_distance_m: 1.0
