@@ -1,0 +1,38 @@
+# DualShock 4 map for a Jetson host (common Linux joydev enumeration).
+# PC and Jetson currently share this table. Recalibrate per machine with:
+#   ros2 run operator_control ps4_calibrate
+
+device_hint: Wireless Controller
+notes: Jetson DualShock 4 map (common Linux joydev enumeration).
+
+buttons:
+  X: 0
+  CIRCLE: 1
+  TRIANGLE: 2
+  SQUARE: 3
+  L1: 4
+  R1: 5
+  L2: 6
+  R2: 7
+  SHARE: 8
+  OPTIONS: 9
+  PS: 10
+  L3: 11
+  R3: 12
+
+axes:
+  LEFT_STICK_X: 0
+  LEFT_STICK_Y: 1
+  L2_ANALOG: 2
+  RIGHT_STICK_X: 3
+  RIGHT_STICK_Y: 4
+  R2_ANALOG: 5
+  DPAD_X: 6
+  DPAD_Y: 7
+
+deadman: L1
+mode_toggle: OPTIONS
+force_stop: SHARE
+resume: PS
+boost_mild: R1
+boost_high: R2
