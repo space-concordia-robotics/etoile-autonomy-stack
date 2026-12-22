@@ -1,5 +1,7 @@
 #include "tm_imu/tm_imu_node.hpp"
 
+#include "tm_imu/rpy_orientation.hpp"
+
 #include "EasyProfile/EasyObjectDictionary.h" // TransducerM Data
 #include "EasyProfile/EasyProfile.h"          // TransducerM communication protocol
 
@@ -19,6 +21,10 @@ TMSerial::TMSerial() : Node("tm_imu") {
     this->declare_parameter("parent_frame_id", "base_link");
     this->declare_parameter("timer_period", 50); // Unit: ms
     this->declare_parameter("transform", std::vector{0.0, 0.0, 0.0, 0.0, 0.0, 0.0});
+    // Device RPY → ROS ENU: defaults flip pitch/yaw so TF matches physical left/up motion.
+    this->declare_parameter("rpy_roll_sign", 1.0);
+    this->declare_parameter("rpy_pitch_sign", -1.0);
+    this->declare_parameter("rpy_yaw_sign", -1.0);
     // Declare a serial object
     serialib1 = new serialib;
     SerialportOpen();
@@ -32,6 +38,10 @@ TMSerial::TMSerial() : Node("tm_imu") {
     imu_data_msg.header.frame_id = this->get_parameter("imu_frame_id").as_string();
     imu_data_rpy_msg.header.frame_id = this->get_parameter("imu_frame_id").as_string();
     imu_data_mag_msg.header.frame_id = this->get_parameter("imu_frame_id").as_string();
+    imu_data_msg.orientation.w = 1.0;
+    rpy_roll_sign_ = this->get_parameter("rpy_roll_sign").as_double();
+    rpy_pitch_sign_ = this->get_parameter("rpy_pitch_sign").as_double();
+    rpy_yaw_sign_ = this->get_parameter("rpy_yaw_sign").as_double();
     // Create publisher
     publisher_IMU = this->create_publisher<sensor_msgs::msg::Imu>("imu_data", 10);
     publisher_IMU_RPY = this->create_publisher<sensor_msgs::msg::MagneticField>("imu_data_rpy", 10);
@@ -244,6 +254,7 @@ bool TMSerial::OnSerialRX() {
                 imu_data_rpy_msg.magnetic_field.x = roll;
                 imu_data_rpy_msg.magnetic_field.y = pitch;
                 imu_data_rpy_msg.magnetic_field.z = yaw;
+                SetOrientationFromDeviceRpy(roll, pitch, yaw);
 #ifdef DEBUG_MODE
                 //RCLCPP_INFO(this->get_logger(), "RPY pkg");
 #endif
@@ -293,14 +304,15 @@ bool TMSerial::OnSerialRX() {
                 imu_data_msg.linear_acceleration.y = ay;
                 imu_data_msg.linear_acceleration.z = az;
 
-                imu_data_msg.orientation.x = q1;
-                imu_data_msg.orientation.y = q2;
-                imu_data_msg.orientation.z = q3;
-                imu_data_msg.orientation.w = q4;
-
+                // COMBO quaternion component order does not match Q_S1_E. Use RPY.
+                (void)q1;
+                (void)q2;
+                (void)q3;
+                (void)q4;
                 imu_data_rpy_msg.magnetic_field.x = roll;
                 imu_data_rpy_msg.magnetic_field.y = pitch;
                 imu_data_rpy_msg.magnetic_field.z = yaw;
+                SetOrientationFromDeviceRpy(roll, pitch, yaw);
 
                 imu_data_mag_msg.magnetic_field.x = mx;
                 imu_data_mag_msg.magnetic_field.y = my;
@@ -318,6 +330,20 @@ bool TMSerial::OnSerialRX() {
 #endif
     } // while()
     return true;
+}
+
+
+void TMSerial::SetOrientationFromDeviceRpy(float roll_deg, float pitch_deg, float yaw_deg) {
+    tm_imu::Quaternion q;
+    if (!tm_imu::DeviceRpyDegToQuaternion(
+            roll_deg, pitch_deg, yaw_deg, rpy_roll_sign_, rpy_pitch_sign_, rpy_yaw_sign_, &q)) {
+        RCLCPP_WARN(this->get_logger(), "Ignoring non-finite IMU RPY sample");
+        return;
+    }
+    imu_data_msg.orientation.x = q.x;
+    imu_data_msg.orientation.y = q.y;
+    imu_data_msg.orientation.z = q.z;
+    imu_data_msg.orientation.w = q.w;
 }
 
 

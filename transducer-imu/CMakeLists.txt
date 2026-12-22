@@ -2,7 +2,9 @@ cmake_minimum_required(VERSION 3.22)
 project(tm_imu)
 
 if (NOT CMAKE_CXX_STANDARD)
-    set(CMAKE_CXX_STANDARD 26)
+    # GCC 13 on Ubuntu 24.04 does not accept -std=c++26. The target already
+    # requests cxx_std_23, which is enough for this driver.
+    set(CMAKE_CXX_STANDARD 23)
 endif ()
 
 if (CMAKE_COMPILER_IS_GNUCXX OR CMAKE_CXX_COMPILER_ID MATCHES "Clang")
@@ -58,5 +60,12 @@ install(
 )
 
 # ament_export_include_directories(include)
+
+if(BUILD_TESTING)
+    find_package(ament_cmake_gtest REQUIRED)
+    ament_add_gtest(test_rpy_orientation test/test_rpy_orientation.cpp)
+    target_include_directories(test_rpy_orientation PRIVATE include)
+    ament_target_dependencies(test_rpy_orientation tf2)
+endif()
 
 ament_package()

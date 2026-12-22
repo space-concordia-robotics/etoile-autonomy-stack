@@ -25,6 +25,7 @@ private:
     bool OnSerialRX();
     void FillCovarianceMatrices();
     void PublishTransform();
+    void SetOrientationFromDeviceRpy(float roll_deg, float pitch_deg, float yaw_deg);
 #ifdef DEBUG_MODE
     rclcpp::TimerBase::SharedPtr timer_10;
     void TimerCallback2();
@@ -37,6 +38,10 @@ private:
     sensor_msgs::msg::Imu imu_data_msg;
     sensor_msgs::msg::MagneticField imu_data_rpy_msg; // RPY msg uses the same data structure as msg::MagneticField
     sensor_msgs::msg::MagneticField imu_data_mag_msg;
+
+    double rpy_roll_sign_{1.0};
+    double rpy_pitch_sign_{-1.0};
+    double rpy_yaw_sign_{-1.0};
 
     rclcpp::TimerBase::SharedPtr timer_;
     rclcpp::Publisher<sensor_msgs::msg::Imu>::SharedPtr publisher_IMU;
